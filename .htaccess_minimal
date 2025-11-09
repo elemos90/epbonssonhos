@@ -1,0 +1,13 @@
+# .htaccess MÍNIMO para testes
+# Substituir o .htaccess atual por este para diagnosticar
+
+RewriteEngine On
+RewriteBase /epbonssonhos/
+
+# Redirecionar para public/index.php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ public/index.php?url=$1 [QSA,L]
+
+# Desabilitar listagem de diretórios
+Options -Indexes

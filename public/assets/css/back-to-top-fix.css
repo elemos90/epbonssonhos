@@ -1,0 +1,196 @@
+/* ============================================
+   BACK TO TOP - Fix animação
+   Remove o bug de animação infinita no hover
+   ============================================ */
+
+/* ============================================
+   REMOVER animação pulse problemática
+   ============================================ */
+
+/* Desabilitar animação pulse que causa o bug */
+.back-to-top.show:not(:hover) {
+    animation: none !important;
+}
+
+/* ============================================
+   NOVA ANIMAÇÃO - Suave e sem conflitos
+   ============================================ */
+
+/* Animação sutil de respiração apenas quando não está em hover */
+@keyframes gentlePulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 
+            0 4px 16px rgba(91, 104, 244, 0.3),
+            0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        opacity: 0.95;
+        box-shadow: 
+            0 4px 16px rgba(91, 104, 244, 0.4),
+            0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+}
+
+/* Aplicar apenas quando visível e NÃO em hover */
+.back-to-top.show {
+    animation: gentlePulse 3s ease-in-out infinite !important;
+}
+
+/* PARAR animação completamente no hover */
+.back-to-top:hover {
+    animation: none !important;
+}
+
+/* ============================================
+   HOVER STATE - Limpo e sem conflitos
+   ============================================ */
+
+.back-to-top:hover {
+    background: #4855D8 !important;
+    box-shadow: 
+        0 6px 24px rgba(91, 104, 244, 0.4),
+        0 12px 32px rgba(0, 0, 0, 0.25) !important;
+    transform: translateY(-4px) !important;
+    /* Importante: NÃO usar scale aqui */
+}
+
+/* ============================================
+   ACTIVE STATE - Feedback tátil
+   ============================================ */
+
+.back-to-top:active {
+    transform: translateY(-2px) !important;
+    box-shadow: 
+        0 4px 16px rgba(91, 104, 244, 0.3),
+        0 8px 24px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ============================================
+   TRANSIÇÕES - Suaves
+   ============================================ */
+
+.back-to-top {
+    transition: 
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        opacity 0.3s ease !important;
+}
+
+/* ============================================
+   TOOLTIP - Não atrapalhar hover
+   ============================================ */
+
+/* Garantir que tooltip não dispara hover loop */
+.back-to-top::before,
+.back-to-top::after {
+    pointer-events: none !important;
+}
+
+/* ============================================
+   DARK MODE - Manter fix
+   ============================================ */
+
+[data-theme="dark"] .back-to-top.show {
+    animation: gentlePulse 3s ease-in-out infinite !important;
+}
+
+[data-theme="dark"] .back-to-top:hover {
+    animation: none !important;
+    background: #6D78F5 !important;
+    box-shadow: 
+        0 6px 24px rgba(91, 104, 244, 0.5),
+        0 12px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ============================================
+   MOBILE - Sem animação extra
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Em mobile, remover animação pulse totalmente */
+    .back-to-top.show {
+        animation: none !important;
+    }
+    
+    /* Hover mais sutil em mobile */
+    .back-to-top:hover {
+        transform: translateY(-2px) !important;
+    }
+}
+
+/* ============================================
+   PREVENIR LOOP - Crítico
+   ============================================ */
+
+/* Garantir que o botão não se move para fora do cursor */
+.back-to-top {
+    will-change: transform !important;
+    backface-visibility: hidden !important;
+    -webkit-font-smoothing: subpixel-antialiased !important;
+}
+
+/* Evitar re-render que pode causar loop */
+.back-to-top * {
+    pointer-events: none !important;
+}
+
+/* Mas permitir cliques no botão */
+.back-to-top {
+    pointer-events: auto !important;
+}
+
+/* ============================================
+   DESABILITAR transform em animação pulse
+   ============================================ */
+
+/* A animação pulse antiga usava transform scale,
+   que conflitava com transform translateY do hover.
+   A nova animação usa apenas opacity e box-shadow. */
+
+/* ============================================
+   PERFORMANCE - GPU acceleration
+   ============================================ */
+
+.back-to-top {
+    transform: translateZ(0) !important;
+    transform-style: preserve-3d !important;
+}
+
+/* ============================================
+   DEBUG - Remover se necessário
+   ============================================ */
+
+/* Forçar compositing layer separado */
+.back-to-top {
+    isolation: isolate !important;
+}
+
+/* ============================================
+   NOTAS TÉCNICAS
+   ============================================ */
+
+/*
+PROBLEMA ORIGINAL:
+- Animação pulse usava transform: scale(1.05)
+- Hover usava transform: translateY(-4px)
+- Ambos usavam transform, causando conflito
+- Quando mouse entrava, animação parava mas transform mudava
+- Isso podia mover o botão para fora do cursor
+- Loop infinito: hover → não hover → hover
+
+SOLUÇÃO:
+1. Remover pulse com transform
+2. Nova animação usa apenas opacity e box-shadow
+3. Hover usa apenas translateY (sem conflito)
+4. pointer-events: none nos elementos internos
+5. will-change para performance
+6. Transições suaves
+
+RESULTADO:
+✓ Sem loop infinito
+✓ Animação suave
+✓ Hover responsivo
+✓ Performance otimizada
+*/

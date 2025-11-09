@@ -1,0 +1,39 @@
+/* ============================================
+   HERO MOBILE FORCE - Side Image (CSS PURO)
+   Força uso de side_image em mobile
+   ============================================ */
+
+/* ============================================
+   MOBILE - Força side_image
+   ============================================ */
+
+@media (max-width: 768px) {
+    
+    /* Esconder background original inline */
+    .hero-slide-mobile {
+        background-image: none !important;
+    }
+    
+    /* Forçar aplicação após JS */
+    .hero-slide-mobile[style*="background-image"] {
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+    }
+    
+    /* Garantir que o background aplicado via JS tenha prioridade */
+    .hero-slide-mobile[data-side-image-applied="true"] {
+        /* JavaScript vai adicionar este atributo */
+    }
+    
+}
+
+/* ============================================
+   DESKTOP - Normal
+   ============================================ */
+
+@media (min-width: 769px) {
+    .hero-slide-mobile {
+        /* Mantém inline style normal */
+    }
+}

@@ -1,0 +1,55 @@
+/* ============================================
+   HERO MOBILE - Side Image como Background (CSS)
+   Solução CSS pura sem JavaScript
+   ============================================ */
+
+/* ============================================
+   DESKTOP - Comportamento normal
+   ============================================ */
+
+@media (min-width: 769px) {
+    /* Desktop: usar background_image normal do HTML inline */
+    .hero-slide {
+        background-size: cover;
+        background-position: center;
+    }
+}
+
+/* ============================================
+   MOBILE - Side image via CSS
+   ============================================ */
+
+@media (max-width: 768px) {
+    
+    /* Esconder background original */
+    .hero-slide {
+        background-image: none !important;
+    }
+    
+    /* Aplicar side_image de cada slide */
+    
+    /* Slide 1 - Usa atributo data-side-image como background */
+    .hero-slide[data-side-image]:not([data-side-image=""]) {
+        background-image: attr(data-side-image url) !important;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+    }
+    
+    /* Fallback: usar imagem inline via JavaScript caso attr() não funcione */
+    .hero-slide.mobile-bg-applied {
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+    }
+}
+
+/* ============================================
+   NOTAS
+   ============================================ */
+
+/*
+CSS attr() para background-image ainda não é suportado por todos browsers.
+Por isso mantemos o JavaScript como fallback.
+Mas o CSS força o comportamento base.
+*/

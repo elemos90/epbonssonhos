@@ -1,0 +1,551 @@
+/* ============================================
+   RESPONSIVE - Mobile First Design
+   ============================================ */
+
+/* Desktop médio - Nome da escola em múltiplas linhas se necessário */
+@media (max-width: 1200px) and (min-width: 769px) {
+    .logo-text-full {
+        max-width: 180px;
+        line-height: 1.2;
+        white-space: normal;
+        word-break: break-word;
+    }
+}
+
+/* Tablet - 1024px e abaixo */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 var(--spacing-lg);
+    }
+    
+    .hero .container {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-2xl);
+        text-align: center;
+    }
+    
+    .hero-content {
+        max-width: 100%;
+    }
+    
+    .hero-buttons {
+        justify-content: center;
+    }
+    
+    .hero-image {
+        order: -1;
+    }
+    
+    .hero-image img {
+        max-width: 400px;
+    }
+    
+    .section {
+        padding: var(--spacing-2xl) 0;
+    }
+    
+    .cards-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--spacing-xl);
+    }
+}
+
+/* Mobile - 768px e abaixo */
+@media (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.5rem; }
+    
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+    
+    .header-content {
+        padding: 0.5rem 0;
+        gap: 1rem;
+        min-height: 56px;
+    }
+    
+    .logo {
+        gap: 0.5rem;
+    }
+    
+    .logo img {
+        height: 36px;
+        max-width: 36px;
+    }
+    
+    /* Trocar para versão abreviada em mobile */
+    .logo-text-wrapper .logo-text-full {
+        display: none !important;
+    }
+    
+    .logo-text-wrapper .logo-text-short {
+        display: block !important;
+        font-size: 0.875rem;
+        font-weight: 700;
+    }
+    
+    .main-nav {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--white);
+        box-shadow: var(--shadow-2xl);
+        padding: var(--spacing-3xl) var(--spacing-xl);
+        transition: left var(--transition-slow);
+        z-index: 999;
+    }
+    
+    .main-nav.active {
+        left: 0;
+    }
+    
+    .main-nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+    
+    .nav-link {
+        display: block;
+        width: 100%;
+        padding: var(--spacing-lg);
+    }
+    
+    .nav-link::after {
+        display: none;
+    }
+    
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    
+    .theme-toggle {
+        width: 36px;
+        height: 36px;
+    }
+    
+    /* Hero mobile - APENAS BACKGROUND + CONTEÚDO */
+    .hero {
+        min-height: 500px !important;
+        max-height: 600px !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        position: relative !important;
+    }
+    
+    /* Background com overlay mais forte para legibilidade */
+    .hero-background {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 1 !important;
+    }
+    
+    .hero-background::after {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        background: linear-gradient(
+            135deg,
+            rgba(91, 104, 244, 0.75) 0%,
+            rgba(244, 91, 180, 0.65) 100%
+        ) !important;
+        z-index: 2 !important;
+    }
+    
+    .hero-slide {
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+    }
+    
+    .hero-container {
+        padding: 2.5rem 1.5rem !important;
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    
+    /* Containers inativos escondidos */
+    .hero-container:not(.active) {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+    
+    /* Container ativo visível */
+    .hero-container.active {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+    
+    .hero-container .container {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        max-width: 90% !important;
+        margin: 0 auto !important;
+    }
+    
+    .hero-content {
+        order: 1 !important;
+        max-width: 100% !important;
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        position: relative !important;
+        z-index: 10 !important;
+    }
+    
+    .hero-title {
+        font-size: 1.875rem !important;
+        margin-bottom: 1rem !important;
+        line-height: 1.2 !important;
+        text-align: center !important;
+        width: 100% !important;
+        color: #FFFFFF !important;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+        font-weight: 800 !important;
+    }
+    
+    .hero-title .highlight {
+        color: #FFD700 !important;
+        text-shadow: 0 2px 12px rgba(255, 215, 0, 0.5) !important;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem !important;
+        margin-bottom: 1.5rem !important;
+        line-height: 1.6 !important;
+        text-align: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        color: #FFFFFF !important;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+        font-weight: 500 !important;
+    }
+    
+    .hero-buttons {
+        flex-direction: column !important;
+        gap: 0.875rem !important;
+        width: 100% !important;
+        max-width: 300px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 auto !important;
+    }
+    
+    .hero-buttons .btn {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 1rem 1.75rem !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+        border: none !important;
+    }
+    
+    .hero-buttons .btn-primary {
+        background: #FFFFFF !important;
+        color: var(--primary) !important;
+    }
+    
+    .hero-buttons .btn-outline {
+        background: rgba(255, 255, 255, 0.15) !important;
+        color: #FFFFFF !important;
+        border: 2px solid #FFFFFF !important;
+        backdrop-filter: blur(10px) !important;
+    }
+    
+    /* ESCONDER imagem lateral em mobile */
+    .hero-image {
+        display: none !important;
+    }
+    
+    .hero-indicators {
+        bottom: 1rem !important;
+    }
+    
+    .hero-indicator {
+        width: 8px !important;
+        height: 8px !important;
+    }
+    
+    /* Cards mobile */
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .course-card,
+    .notice-card,
+    .event-card {
+        padding: var(--spacing-lg);
+    }
+    
+    .course-icon {
+        width: 56px;
+        height: 56px;
+        font-size: 1.25rem;
+    }
+    
+    /* Footer mobile */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+    }
+    
+    .footer-col {
+        text-align: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    /* Fixed CTAs mobile - SEMPRE VISÍVEIS */
+    .fixed-ctas {
+        position: fixed !important;
+        bottom: 1rem !important;
+        right: 1rem !important;
+        z-index: 9999 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+    }
+    
+    .cta-btn {
+        width: 56px !important;
+        height: 56px !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 50% !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    }
+    
+    .cta-btn span {
+        display: none !important;
+    }
+    
+    .cta-btn svg {
+        width: 28px !important;
+        height: 28px !important;
+    }
+    
+    .cta-btn:hover {
+        transform: scale(1.1) !important;
+    }
+}
+
+/* Mobile pequeno - 480px e abaixo */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .header-content {
+        padding: 0.5rem 0;
+        gap: 0.75rem;
+        min-height: 52px;
+    }
+    
+    .logo img {
+        height: 32px;
+        max-width: 32px;
+    }
+    
+    .logo-text-short {
+        font-size: 0.8125rem;
+    }
+    
+    .header-actions {
+        gap: 0.5rem;
+    }
+    
+    .theme-toggle {
+        width: 32px;
+        height: 32px;
+    }
+    
+    /* Hero mobile pequeno - BACKGROUND + CONTEÚDO OTIMIZADO */
+    .hero {
+        min-height: 450px !important;
+        max-height: 550px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    
+    /* Overlay mais forte em telas pequenas */
+    .hero-background::after {
+        background: linear-gradient(
+            135deg,
+            rgba(91, 104, 244, 0.8) 0%,
+            rgba(244, 91, 180, 0.7) 100%
+        ) !important;
+    }
+    
+    .hero-container {
+        padding: 2rem 1rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    
+    .hero-container .container {
+        max-width: 95% !important;
+    }
+    
+    .hero-content {
+        text-align: center !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+    }
+    
+    .hero-title {
+        font-size: 1.625rem !important;
+        margin-bottom: 0.875rem !important;
+        text-align: center !important;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.9375rem !important;
+        margin-bottom: 1.25rem !important;
+        text-align: center !important;
+    }
+    
+    .hero-buttons {
+        align-items: center !important;
+        justify-content: center !important;
+        max-width: 280px !important;
+    }
+    
+    .hero-buttons .btn {
+        padding: 0.875rem 1.5rem !important;
+        font-size: 0.9375rem !important;
+        text-align: center !important;
+    }
+    
+    /* Botões flutuantes menores em telas pequenas */
+    .fixed-ctas {
+        bottom: 0.75rem !important;
+        right: 0.75rem !important;
+        gap: 0.5rem !important;
+    }
+    
+    .cta-btn {
+        width: 52px !important;
+        height: 52px !important;
+    }
+    
+    .cta-btn svg {
+        width: 26px !important;
+        height: 26px !important;
+    }
+    
+    .hero-indicators {
+        bottom: 0.75rem !important;
+    }
+    
+    .hero-indicator {
+        width: 6px !important;
+        height: 6px !important;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .btn {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.9375rem;
+    }
+    
+    .btn-large {
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Menu overlay para mobile */
+.menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+    opacity: 0;
+    transition: opacity var(--transition-slow);
+}
+
+.menu-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Landscape mobile - Botões SEMPRE visíveis */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero {
+        min-height: auto;
+        padding: var(--spacing-xl) 0;
+    }
+    
+    /* Botões flutuantes SEMPRE visíveis mesmo em landscape */
+    .fixed-ctas {
+        display: flex !important;
+        bottom: 0.5rem !important;
+        right: 0.5rem !important;
+        gap: 0.5rem !important;
+    }
+    
+    .cta-btn {
+        width: 48px !important;
+        height: 48px !important;
+    }
+    
+    .cta-btn svg {
+        width: 24px !important;
+        height: 24px !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    .site-header,
+    .fixed-ctas,
+    .btn,
+    .social-links {
+        display: none !important;
+    }
+    
+    .hero {
+        background: none !important;
+        color: var(--gray-900) !important;
+    }
+    
+    * {
+        box-shadow: none !important;
+    }
+}

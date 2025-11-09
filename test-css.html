@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Teste CSS</title>
+    <link rel="stylesheet" href="/epbonssonhos/public/assets/css/admin.css">
+    <style>
+        .test-box {
+            padding: 20px;
+            margin: 20px;
+            background: #f0f0f0;
+            border: 2px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Teste de CSS</h1>
+    
+    <div class="test-box">
+        <h2>Este texto deve ter fundo cinza e borda</h2>
+        <p>Se você vê isso sem estilo, o CSS não está carregando.</p>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <p>Este card deve ter estilo do admin.css</p>
+        </div>
+    </div>
+    
+    <hr>
+    
+    <h3>Links de teste:</h3>
+    <ul>
+        <li><a href="/epbonssonhos/public/assets/css/admin.css" target="_blank">Abrir admin.css</a></li>
+        <li><a href="/epbonssonhos/public/assets/css/hero-admin.css" target="_blank">Abrir hero-admin.css</a></li>
+    </ul>
+    
+    <script>
+        // Testar se CSS carregou
+        const links = document.querySelectorAll('link[rel="stylesheet"]');
+        console.log('CSS Links encontrados:', links.length);
+        
+        links.forEach(link => {
+            fetch(link.href)
+                .then(res => {
+                    console.log(link.href, '→', res.status, res.ok ? 'OK' : 'ERRO');
+                })
+                .catch(err => {
+                    console.error(link.href, '→ ERRO:', err);
+                });
+        });
+    </script>
+</body>
+</html>

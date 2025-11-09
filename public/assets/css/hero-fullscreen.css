@@ -1,0 +1,246 @@
+/* ============================================
+   HERO FULLSCREEN - Ocupar tela completa
+   ============================================ */
+
+/* Hero ocupa 100vh menos altura do header */
+.hero {
+    min-height: calc(100vh - 80px) !important;
+    height: auto !important;
+}
+
+/* Garantir que o hero não seja muito pequeno em mobile */
+@media (max-width: 768px) {
+    .hero {
+        min-height: calc(100vh - 70px) !important;
+    }
+}
+
+/* Ajuste para tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .hero {
+        min-height: calc(100vh - 75px) !important;
+    }
+}
+
+/* ============================================
+   BOTÃO BACK TO TOP - Flutuante
+   ============================================ */
+
+.back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #5B68F4 0%, #4855D8 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 
+        0 4px 16px rgba(91, 104, 244, 0.3),
+        0 8px 24px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 999;
+    outline: none;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: linear-gradient(135deg, #4855D8 0%, #3744A2 100%);
+    box-shadow: 
+        0 6px 24px rgba(91, 104, 244, 0.4),
+        0 12px 32px rgba(0, 0, 0, 0.2);
+    transform: translateY(-4px);
+}
+
+.back-to-top:active {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 4px 16px rgba(91, 104, 244, 0.3),
+        0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Ícone SVG dentro do botão */
+.back-to-top svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+/* Animação de pulsação sutil */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.back-to-top.show:not(:hover) {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Mobile - ajustar posição e tamanho */
+@media (max-width: 768px) {
+    .back-to-top {
+        bottom: 5.5rem; /* Acima do botão WhatsApp */
+        left: 1rem;
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+    }
+    
+    .back-to-top svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* Ajuste quando há botões CTAs flutuantes */
+.back-to-top.with-cta-buttons {
+    bottom: 7rem;
+}
+
+@media (max-width: 768px) {
+    .back-to-top.with-cta-buttons {
+        bottom: 10rem; /* Acima de Inscreva-se e WhatsApp */
+    }
+}
+
+/* Tooltip ao passar o mouse */
+.back-to-top::before {
+    content: 'Voltar ao topo';
+    position: absolute;
+    right: calc(100% + 1rem);
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.back-to-top::after {
+    content: '';
+    position: absolute;
+    right: calc(100% + 0.5rem);
+    top: 50%;
+    transform: translateY(-50%);
+    border: 6px solid transparent;
+    border-left-color: rgba(0, 0, 0, 0.85);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.back-to-top:hover::before,
+.back-to-top:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Ocultar tooltip em mobile */
+@media (max-width: 768px) {
+    .back-to-top::before,
+    .back-to-top::after {
+        display: none;
+    }
+}
+
+/* Dark mode */
+[data-theme="dark"] .back-to-top {
+    background: linear-gradient(135deg, #5B68F4 0%, #4855D8 100%);
+    box-shadow: 
+        0 4px 16px rgba(91, 104, 244, 0.4),
+        0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .back-to-top:hover {
+    background: linear-gradient(135deg, #6D78F5 0%, #5B68F4 100%);
+    box-shadow: 
+        0 6px 24px rgba(91, 104, 244, 0.5),
+        0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .back-to-top::before {
+    background: rgba(51, 65, 85, 0.95);
+}
+
+[data-theme="dark"] .back-to-top::after {
+    border-left-color: rgba(51, 65, 85, 0.95);
+}
+
+/* Acessibilidade - focus */
+.back-to-top:focus {
+    outline: 3px solid rgba(91, 104, 244, 0.5);
+    outline-offset: 3px;
+}
+
+/* Animação de entrada suave */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.back-to-top.show {
+    animation: slideInLeft 0.5s ease-out;
+}
+
+/* Prevenir seleção de texto */
+.back-to-top {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* Loading state (opcional) */
+.back-to-top.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.back-to-top.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

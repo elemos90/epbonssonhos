@@ -1,0 +1,61 @@
+# ============================================
+# CONFIGURAÇÃO VIRTUALHOST - COPIE E COLE
+# ============================================
+
+# ===========================================
+# 1. ADICIONE ISTO EM: C:\xampp\apache\conf\extra\httpd-vhosts.conf
+# ===========================================
+
+# VirtualHost para Escola Privada Bons Sonhos
+<VirtualHost *:80>
+    ServerName epbonssonhos.local
+    ServerAlias www.epbonssonhos.local
+    DocumentRoot "d:/PROJECTOS IA/ESCOLAS/epbonssonhos/public"
+    
+    <Directory "d:/PROJECTOS IA/ESCOLAS/epbonssonhos/public">
+        Options Indexes FollowSymLinks Includes
+        AllowOverride All
+        Require all granted
+    </Directory>
+    
+    ErrorLog "logs/epbonssonhos-error.log"
+    CustomLog "logs/epbonssonhos-access.log" common
+</VirtualHost>
+
+# Manter localhost padrão
+<VirtualHost *:80>
+    ServerName localhost
+    DocumentRoot "C:/xampp/htdocs"
+    
+    <Directory "C:/xampp/htdocs">
+        Options Indexes FollowSymLinks Includes
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+
+
+# ===========================================
+# 2. ADICIONE ISTO EM: C:\Windows\System32\drivers\etc\hosts
+#    (Abra como Administrador!)
+# ===========================================
+
+127.0.0.1  epbonssonhos.local
+127.0.0.1  www.epbonssonhos.local
+
+
+# ===========================================
+# 3. VERIFIQUE EM: C:\xampp\apache\conf\httpd.conf
+#    Esta linha deve estar DESCOMENTADA (sem #):
+# ===========================================
+
+Include conf/extra/httpd-vhosts.conf
+
+
+# ===========================================
+# 4. DEPOIS:
+# ===========================================
+
+1. Reinicie o Apache no XAMPP
+2. Acesse: http://epbonssonhos.local
+3. Login Admin: admin@epbonssonhos.co.mz / admin

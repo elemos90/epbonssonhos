@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - Escola Privada Bons Sonhos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .offline-container {
+            text-align: center;
+            max-width: 500px;
+        }
+        
+        .offline-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        p {
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #fff;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .status {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            font-size: 0.875rem;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="offline-icon pulse">
+            📡
+        </div>
+        
+        <h1>Você está offline</h1>
+        
+        <p>
+            Parece que você perdeu a conexão com a internet. 
+            Algumas funcionalidades podem estar limitadas.
+        </p>
+        
+        <a href="/epbonssonhos/" class="btn" onclick="window.location.reload(); return false;">
+            Tentar novamente
+        </a>
+        
+        <div class="status">
+            <p id="status-text">Verificando conexão...</p>
+        </div>
+    </div>
+    
+    <script>
+        // Verificar conexão
+        function checkConnection() {
+            const statusText = document.getElementById('status-text');
+            
+            if (navigator.onLine) {
+                statusText.textContent = '✅ Conexão restaurada! Clique em "Tentar novamente"';
+                statusText.style.color = '#4ade80';
+            } else {
+                statusText.textContent = '❌ Sem conexão com a internet';
+                statusText.style.color = '#f87171';
+            }
+        }
+        
+        // Verificar a cada 3 segundos
+        setInterval(checkConnection, 3000);
+        checkConnection();
+        
+        // Evento de mudança de conexão
+        window.addEventListener('online', () => {
+            checkConnection();
+            setTimeout(() => {
+                window.location.href = '/epbonssonhos/';
+            }, 2000);
+        });
+        
+        window.addEventListener('offline', checkConnection);
+    </script>
+</body>
+</html>

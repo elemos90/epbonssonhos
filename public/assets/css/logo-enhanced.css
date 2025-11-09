@@ -1,0 +1,391 @@
+/* ============================================
+   LOGO ENHANCED - Nome da escola em destaque
+   Design criativo e impactante
+   ============================================ */
+
+/* ============================================
+   CONTAINER PRINCIPAL
+   ============================================ */
+
+.logo {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1rem !important;
+}
+
+.logo a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    text-decoration: none !important;
+}
+
+/* FORÇAR VISIBILIDADE */
+.logo-text-wrapper {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.logo-text-full,
+.logo-text-short {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* ============================================
+   LOGO IMAGE - SEM FUNDO
+   ============================================ */
+
+.logo img,
+.site-header .logo img,
+header .logo img {
+    width: 50px !important;
+    height: 50px !important;
+    object-fit: contain !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    transition: transform 0.3s ease, opacity 0.3s ease !important;
+}
+
+.logo a:hover img,
+.site-header .logo a:hover img {
+    transform: scale(1.05) !important;
+    opacity: 0.9 !important;
+}
+
+/* ============================================
+   NOME DA ESCOLA - Design Especial
+   ============================================ */
+
+.logo-text-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+/* Esconder versão curta por padrão */
+.logo-text-short {
+    display: none;
+}
+
+/* Nome completo - versão desktop */
+.logo-text-full {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* Estilização criativa do nome - COM GRADIENTE FUNCIONAL */
+.logo-text-full {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 1.125rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em !important;
+    display: inline-block !important;
+    
+    /* Gradiente vibrante */
+    background: linear-gradient(135deg, 
+        #5B68F4 0%,
+        #7B3FF2 50%,
+        #F472B6 100%
+    ) !important;
+    background-size: 200% 200% !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    
+    /* Animação suave */
+    animation: gradientShift 8s ease infinite !important;
+    
+    /* Fallback para browsers que não suportam background-clip */
+    color: #5B68F4 !important;
+}
+
+/* Animação de gradiente suave */
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Efeito de brilho sutil */
+.logo-text-full::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+    50%, 100% {
+        left: 100%;
+    }
+}
+
+/* Hover effect - parar animação e realçar */
+.logo a:hover .logo-text-full {
+    animation: none !important;
+    background: linear-gradient(135deg, 
+        #5B68F4 0%,
+        #F472B6 100%
+    ) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    transform: scale(1.02) !important;
+    transition: transform 0.3s ease !important;
+    color: #5B68F4 !important;
+}
+
+/* ============================================
+   VERSÃO ALTERNATIVA - Multiline
+   ============================================ */
+
+/* Opcional: quebrar em múltiplas linhas */
+.logo-text-full-multiline {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    gap: 0.125rem;
+}
+
+.logo-text-full-multiline .school-type {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #64748B;
+}
+
+.logo-text-full-multiline .school-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, 
+        #5B68F4 0%,
+        #F472B6 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+
+[data-theme="dark"] .logo-text-full {
+    color: #818CF8 !important;
+    background: linear-gradient(135deg, 
+        #818CF8 0%,
+        #C084FC 50%,
+        #F9A8D4 100%
+    ) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    background-size: 200% 200% !important;
+    display: inline-block !important;
+}
+
+[data-theme="dark"] .logo a:hover .logo-text-full {
+    background: linear-gradient(135deg, 
+        #818CF8 0%,
+        #F9A8D4 100%
+    ) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    color: #818CF8 !important;
+}
+
+[data-theme="dark"] .logo-text-full-multiline .school-type {
+    color: #94A3B8;
+}
+
+/* ============================================
+   TABLET - Ajustes
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .logo-text-full {
+        font-size: 1rem;
+    }
+    
+    .logo img {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* ============================================
+   MOBILE - Versão abreviada
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Esconder nome completo */
+    .logo-text-full {
+        display: none;
+    }
+    
+    /* Mostrar versão curta (EPBS) */
+    .logo-text-short {
+        display: inline-block !important;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 1.25rem !important;
+        font-weight: 800 !important;
+        color: #5B68F4 !important;
+        background: linear-gradient(135deg, 
+            #5B68F4 0%,
+            #F472B6 100%
+        ) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        background-clip: text !important;
+        letter-spacing: 0.05em !important;
+    }
+    
+    [data-theme="dark"] .logo-text-short {
+        color: #818CF8 !important;
+        background: linear-gradient(135deg, 
+            #818CF8 0%,
+            #F9A8D4 100%
+        ) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        background-clip: text !important;
+    }
+    
+    .logo img {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .logo a {
+        gap: 0.75rem;
+    }
+}
+
+/* ============================================
+   SMALL MOBILE
+   ============================================ */
+
+@media (max-width: 480px) {
+    .logo-text-short {
+        font-size: 1.125rem;
+    }
+    
+    .logo img {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.logo a:focus {
+    outline: 2px solid var(--primary-color, #5B68F4);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.logo a:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ============================================
+   PERFORMANCE
+   ============================================ */
+
+.logo-text-full {
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   VARIANTE: Destaque "Bons Sonhos"
+   ============================================ */
+
+/* Para usar esta variante, adicione classe .logo-highlight ao .logo */
+.logo-highlight .logo-text-wrapper {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.logo-highlight .escola-text {
+    font-size: 0.875rem;
+    color: #64748B;
+    font-weight: 600;
+}
+
+.logo-highlight .bons-sonhos-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, 
+        #5B68F4 0%,
+        #F472B6 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+}
+
+/* ============================================
+   NOTAS
+   ============================================ */
+
+/*
+Este CSS cria um nome de escola impactante:
+
+Features:
+✓ Gradiente colorido animado (azul → roxo → rosa)
+✓ Fonte Poppins bold (800 weight)
+✓ Efeito de brilho sutil
+✓ Hover effect elegante
+✓ Dark mode suportado
+✓ Responsivo (EPBS em mobile)
+✓ Animações suaves
+✓ GPU-accelerated
+
+Cores:
+- Desktop: Gradiente #5B68F4 → #7B3FF2 → #F472B6
+- Dark: Gradiente mais claro #818CF8 → #C084FC → #F9A8D4
+- Mobile: Versão EPBS com gradiente
+
+Animações:
+- gradientShift: 8s (gradiente se move)
+- shine: 3s (brilho atravessa o texto)
+- hover: escala suavemente
+
+Performance:
+- will-change para otimização
+- backface-visibility para GPU
+- antialiasing para nitidez
+*/

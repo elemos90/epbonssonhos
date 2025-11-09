@@ -1,0 +1,446 @@
+/* ==============================================
+   CALENDÁRIO ACADÉMICO - ESTILOS
+   ============================================== */
+
+.calendar-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.view-toggle {
+    display: flex;
+    gap: 0.5rem;
+    background: var(--gray-100, #f3f4f6);
+    padding: 0.25rem;
+    border-radius: 12px;
+}
+
+.btn-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--gray-600, #4b5563);
+    transition: all 0.2s;
+}
+
+.btn-toggle:hover {
+    background: white;
+    color: var(--primary-color, #2563eb);
+}
+
+.btn-toggle.active {
+    background: white;
+    color: var(--primary-color, #2563eb);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.btn-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--gray-200, #e5e7eb);
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    color: var(--gray-700, #374151);
+    transition: all 0.2s;
+}
+
+.btn-nav:hover {
+    border-color: var(--primary-color, #2563eb);
+    color: var(--primary-color, #2563eb);
+    transform: scale(1.05);
+}
+
+.current-month {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--gray-900, #111827);
+    min-width: 200px;
+    text-align: center;
+}
+
+.calendar-filters {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.filter-tag {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    background: transparent;
+}
+
+.filter-tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.filter-tag.all {
+    background: var(--gray-100, #f3f4f6);
+    color: var(--gray-700, #374151);
+}
+
+.filter-tag.all.active {
+    background: var(--gray-800, #1f2937);
+    color: white;
+}
+
+.filter-tag.academic {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.filter-tag.academic.active {
+    background: #1e40af;
+    color: white;
+    border-color: #3b82f6;
+}
+
+.filter-tag.holiday {
+    background: #fce7f3;
+    color: #be123c;
+}
+
+.filter-tag.holiday.active {
+    background: #be123c;
+    color: white;
+    border-color: #f43f5e;
+}
+
+.filter-tag.cultural {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.filter-tag.cultural.active {
+    background: #92400e;
+    color: white;
+    border-color: #f59e0b;
+}
+
+.filter-tag.sports {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.filter-tag.sports.active {
+    background: #065f46;
+    color: white;
+    border-color: #10b981;
+}
+
+.filter-tag.active {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Calendar Grid */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--gray-200, #e5e7eb);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.calendar-day-header {
+    background: var(--gray-800, #1f2937);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.calendar-day {
+    background: white;
+    min-height: 120px;
+    padding: 0.75rem;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.calendar-day:hover {
+    background: var(--gray-50, #f9fafb);
+    transform: scale(1.02);
+    z-index: 1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.calendar-day.other-month {
+    background: var(--gray-50, #f9fafb);
+    opacity: 0.5;
+}
+
+.calendar-day.today {
+    background: #eff6ff;
+    border: 2px solid var(--primary-color, #2563eb);
+}
+
+.day-number {
+    font-weight: 600;
+    color: var(--gray-900, #111827);
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+}
+
+.calendar-day.today .day-number {
+    color: var(--primary-color, #2563eb);
+}
+
+.day-events {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.day-event {
+    padding: 0.375rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 3px solid;
+}
+
+.day-event:hover {
+    transform: translateX(2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.day-event.academic {
+    background: #dbeafe;
+    color: #1e40af;
+    border-color: #3b82f6;
+}
+
+.day-event.holiday {
+    background: #fce7f3;
+    color: #be123c;
+    border-color: #f43f5e;
+}
+
+.day-event.cultural {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+}
+
+.day-event.sports {
+    background: #d1fae5;
+    color: #065f46;
+    border-color: #10b981;
+}
+
+/* List View */
+.events-list {
+    display: none;
+}
+
+.events-list.active {
+    display: block;
+}
+
+.event-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+    border-left: 4px solid;
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+.event-card.academic { border-color: #3b82f6; }
+.event-card.holiday { border-color: #f43f5e; }
+.event-card.cultural { border-color: #f59e0b; }
+.event-card.sports { border-color: #10b981; }
+
+.event-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 1rem;
+}
+
+.event-card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gray-900, #111827);
+    margin-bottom: 0.5rem;
+}
+
+.event-category {
+    display: inline-block;
+    padding: 0.375rem 0.875rem;
+    border-radius: 20px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.event-category.academic { background: #dbeafe; color: #1e40af; }
+.event-category.holiday { background: #fce7f3; color: #be123c; }
+.event-category.cultural { background: #fef3c7; color: #92400e; }
+.event-category.sports { background: #d1fae5; color: #065f46; }
+
+.event-card-meta {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.event-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gray-600, #4b5563);
+    font-size: 0.9375rem;
+}
+
+.event-meta-item svg {
+    color: var(--primary-color, #2563eb);
+}
+
+.event-card-description {
+    color: var(--gray-700, #374151);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.event-card-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-event {
+    padding: 0.625rem 1.25rem;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: var(--primary-color, #2563eb);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark, #1e40af);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--gray-300, #d1d5db);
+    color: var(--gray-700, #374151);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary-color, #2563eb);
+    color: var(--primary-color, #2563eb);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .calendar-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .view-toggle, .calendar-nav, .calendar-filters {
+        justify-content: center;
+    }
+    
+    .calendar-grid {
+        font-size: 0.875rem;
+    }
+    
+    .calendar-day {
+        min-height: 80px;
+        padding: 0.5rem;
+    }
+    
+    .day-event {
+        font-size: 0.6875rem;
+        padding: 0.25rem 0.375rem;
+    }
+}
+
+/* Legend */
+.calendar-legend {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 12px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+}
+
+.legend-text {
+    font-size: 0.9375rem;
+    color: var(--gray-700, #374151);
+}

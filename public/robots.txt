@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Bloquear admin
+Disallow: /admin/
+
+# Bloquear storage
+Disallow: /storage/
+
+Sitemap: https://www.epbonssonhos.co.mz/sitemap.xml
