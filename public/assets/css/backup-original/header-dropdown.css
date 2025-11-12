@@ -1,0 +1,259 @@
+/* ============================================
+   HEADER DROPDOWN NAVIGATION
+   Dropdowns elegantes para categorias
+   ============================================ */
+
+/* ============================================
+   DROPDOWN CONTAINER
+   ============================================ */
+
+.nav-item-dropdown {
+    position: relative;
+}
+
+/* ============================================
+   DROPDOWN TRIGGER
+   ============================================ */
+
+.nav-dropdown-trigger {
+    display: flex !important;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: pointer;
+}
+
+.dropdown-arrow {
+    transition: transform 0.3s ease;
+    margin-left: 0.25rem;
+}
+
+.nav-item-dropdown.active .dropdown-arrow,
+.nav-item-dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* ============================================
+   DROPDOWN MENU
+   ============================================ */
+
+.nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background: #FFFFFF;
+    border-radius: 0;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.1),
+        0 2px 4px rgba(0, 0, 0, 0.06);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: 
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease;
+    z-index: 1000;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0;
+    list-style: none;
+}
+
+/* Show dropdown on hover or active */
+.nav-item-dropdown:hover .nav-dropdown,
+.nav-item-dropdown.active .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ============================================
+   DROPDOWN ITEMS
+   ============================================ */
+
+.nav-dropdown li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-dropdown li a {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    color: var(--text-color, #1E293B);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: 
+        background-color 0.2s ease,
+        color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+.nav-dropdown li a:hover {
+    background-color: #F1F5F9;
+    color: var(--primary-color, #5B68F4);
+    padding-left: 2rem;
+}
+
+.nav-dropdown li a:active {
+    background-color: #E2E8F0;
+}
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+
+[data-theme="dark"] .nav-dropdown {
+    background: #1E293B;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.3),
+        0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .nav-dropdown li a {
+    color: #F1F5F9;
+}
+
+[data-theme="dark"] .nav-dropdown li a:hover {
+    background-color: #334155;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .nav-dropdown li a:active {
+    background-color: #475569;
+}
+
+/* ============================================
+   MOBILE - Accordion style
+   ============================================ */
+
+@media (max-width: 1024px) {
+    
+    /* Mobile menu aberto */
+    .main-nav.active .nav-item-dropdown {
+        position: relative;
+    }
+    
+    .main-nav.active .nav-dropdown {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        background: transparent;
+        margin-top: 0;
+        padding: 0 0 0 1rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    
+    .main-nav.active .nav-item-dropdown.active .nav-dropdown {
+        max-height: 500px;
+    }
+    
+    .main-nav.active .nav-dropdown li a {
+        padding: 0.625rem 1rem;
+        font-size: 0.875rem;
+    }
+    
+    .main-nav.active .nav-dropdown li a:hover {
+        padding-left: 1.5rem;
+        background-color: rgba(91, 104, 244, 0.1);
+    }
+    
+    [data-theme="dark"] .main-nav.active .nav-dropdown li a:hover {
+        background-color: rgba(91, 104, 244, 0.2);
+    }
+    
+    /* Trigger em mobile */
+    .main-nav.active .nav-dropdown-trigger {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nav-item-dropdown:hover .nav-dropdown {
+    animation: dropdownFadeIn 0.3s ease;
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.nav-dropdown li a:focus {
+    outline: 2px solid var(--primary-color, #5B68F4);
+    outline-offset: -2px;
+    background-color: #F1F5F9;
+}
+
+[data-theme="dark"] .nav-dropdown li a:focus {
+    background-color: #334155;
+}
+
+/* ============================================
+   DIVIDER (opcional)
+   ============================================ */
+
+.nav-dropdown li + li {
+    border-top: 1px solid #F1F5F9;
+}
+
+[data-theme="dark"] .nav-dropdown li + li {
+    border-top: 1px solid #334155;
+}
+
+/* ============================================
+   PREVENT TEXT SELECTION
+   ============================================ */
+
+.nav-dropdown-trigger {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+}
+
+/* ============================================
+   NOTAS
+   ============================================ */
+
+/*
+Este CSS cria dropdowns elegantes para o header:
+
+Desktop:
+- Hover para abrir dropdown
+- Animação suave
+- Sombra e fundo branco
+- Transição no hover dos itens
+
+Mobile:
+- Accordion style
+- Click para abrir/fechar
+- Sem sombra
+- Indentação para sub-items
+
+Dark Mode:
+- Cores ajustadas
+- Contraste mantido
+
+Acessibilidade:
+- Focus states
+- Keyboard navigation ready
+- ARIA-friendly
+*/

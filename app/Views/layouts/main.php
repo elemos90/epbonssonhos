@@ -49,65 +49,17 @@ $schoolSettings = $settingModel->getAll();
     echo csrf_meta();
     ?>
     
-    <!-- CSS Principal -->
-    <link rel="stylesheet" href="<?= $asset('css/main.css') ?>">
-    <link rel="stylesheet" href="<?= $asset('css/improvements.css') ?>">
-    <link rel="stylesheet" href="<?= $asset('css/calendar.css') ?>">
-    <link rel="stylesheet" href="<?= $asset('css/hero-dynamic.css') ?>">
-    <link rel="stylesheet" href="<?= $asset('css/backgrounds.css') ?>">
-    <link rel="stylesheet" href="<?= $asset('css/responsive.css') ?>">
-    <link rel="stylesheet" href="<?= $asset('css/header-fix.css') ?>">
+    <!-- CSS Bundle Consolidado e Minificado - 26 arquivos em 1 (redução de 41.36%) -->
+    <link rel="stylesheet" href="<?= $asset('css/bundle.min.css') ?>?v=<?= filemtime(PUBLIC_PATH . '/assets/css/bundle.min.css') ?>">
+    
+    <!-- Mobile Center Override - Força centralização em mobile -->
+    <link rel="stylesheet" href="<?= $asset('css/mobile-center-override.css') ?>?v=<?= filemtime(PUBLIC_PATH . '/assets/css/mobile-center-override.css') ?>">
+    
+    <!-- Hero Mobile Final Fix - Força imagens de fundo -->
+    <link rel="stylesheet" href="<?= $asset('css/hero-mobile-final-fix.css') ?>?v=<?= filemtime(PUBLIC_PATH . '/assets/css/hero-mobile-final-fix.css') ?>">
     
     <!-- Cores Dinâmicas (Geradas pelo Admin) -->
     <link rel="stylesheet" href="/dynamic-colors.php">
-    
-    <!-- Dark Mode - Correções de Contraste -->
-    <link rel="stylesheet" href="<?= $asset('css/dark-mode-fixes.css') ?>">
-    
-    <!-- Hero - Background Suave -->
-    <link rel="stylesheet" href="<?= $asset('css/hero-soft-background.css') ?>">
-    
-    <!-- Hero Fullscreen + Back to Top -->
-    <link rel="stylesheet" href="<?= $asset('css/hero-fullscreen.css') ?>">
-    
-    <!-- Sharp Professional - Ângulos Retos -->
-    <link rel="stylesheet" href="<?= $asset('css/sharp-professional.css') ?>">
-    
-    <!-- No Gradients - Cores Sólidas -->
-    <link rel="stylesheet" href="<?= $asset('css/no-gradients.css') ?>">
-    
-    <!-- Courses Enhanced - Oferta Educativa Melhorada -->
-    <link rel="stylesheet" href="<?= $asset('css/courses-enhanced.css') ?>">
-    
-    <!-- Hero Image Alignment - Alinhamento Perfeito -->
-    <link rel="stylesheet" href="<?= $asset('css/hero-image-alignment.css') ?>">
-    
-    <!-- Hero Alignment Fix - Força máxima para consistência -->
-    <link rel="stylesheet" href="<?= $asset('css/hero-alignment-fix.css') ?>">
-    
-    <!-- Back to Top Fix - Corrigir animação infinita -->
-    <link rel="stylesheet" href="<?= $asset('css/back-to-top-fix.css') ?>">
-    
-    <!-- Hero Mobile Enhanced - Apenas background em mobile -->
-    <link rel="stylesheet" href="<?= $asset('css/hero-mobile-enhanced.css') ?>">
-    
-    <!-- Header Dropdown Navigation -->
-    <link rel="stylesheet" href="<?= $asset('css/header-dropdown.css') ?>">
-    
-    <!-- Logo Enhanced - Nome da escola em destaque -->
-    <link rel="stylesheet" href="<?= $asset('css/logo-enhanced.css') ?>">
-    
-    <!-- Calendar Layout Fix - Ajustar largura do calendário -->
-    <link rel="stylesheet" href="<?= $asset('css/calendar-layout-fix.css') ?>">
-    
-    <!-- Lucide Icons Styles -->
-    <link rel="stylesheet" href="<?= $asset('css/lucide-icons.css') ?>">
-    
-    <!-- Professional Compact Design -->
-    <link rel="stylesheet" href="<?= $asset('css/professional-compact.css') ?>">
-    
-    <!-- Hero Enhanced - Texto e botões destacados (ÚLTIMO CSS) -->
-    <link rel="stylesheet" href="<?= $asset('css/hero-enhanced.css') ?>">
     
     <!-- Google Fonts - Inter (UI) + Lora (Display) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,7 +130,7 @@ $schoolSettings = $settingModel->getAll();
                             </a>
                             <ul class="nav-dropdown">
                                 <li><a href="<?= $url('/sobre') ?>">Sobre</a></li>
-                                <li><a href="<?= $url('/cursos') ?>">Colégio</a></li>
+                                <li><a href="<?= $url('/#niveis-ensino') ?>">Níveis de Ensino</a></li>
                             </ul>
                         </li>
                         
@@ -308,7 +260,7 @@ $schoolSettings = $settingModel->getAll();
                     <h4>Links Rápidos</h4>
                     <ul class="footer-links">
                         <li><a href="<?= $url('/sobre') ?>">Sobre Nós</a></li>
-                        <li><a href="<?= $url('/cursos') ?>">Colégio</a></li>
+                        <li><a href="<?= $url('/#niveis-ensino') ?>">Níveis de Ensino</a></li>
                         <li><a href="<?= $url('/admissoes') ?>">Admissões</a></li>
                         <li><a href="<?= $url('/docentes') ?>">Corpo Docente</a></li>
                         <li><a href="<?= $url('/contactos') ?>">Contactos</a></li>
@@ -707,15 +659,15 @@ $schoolSettings = $settingModel->getAll();
             const installBanner = document.createElement('div');
             installBanner.id = 'pwa-install-banner';
             installBanner.innerHTML = `
-                <div style="position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 400px; margin: 0 auto; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1rem 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 9999; display: flex; align-items: center; gap: 1rem; animation: slideUp 0.3s ease;">
+                <div style="position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 400px; margin: 0 auto; background: #5B68F4; color: white; padding: 1.25rem 1.5rem; border-radius: 12px; box-shadow: 0 8px 24px rgba(91, 104, 244, 0.35), 0 2px 8px rgba(0,0,0,0.1); z-index: 9999; display: flex; align-items: center; gap: 1rem; animation: slideUp 0.3s ease; border: 2px solid rgba(255, 255, 255, 0.2);">
                     <div style="flex: 1;">
-                        <strong style="display: block; margin-bottom: 0.25rem;">Instalar App</strong>
-                        <small style="opacity: 0.9;">Acesse rapidamente sem navegador</small>
+                        <strong style="display: block; margin-bottom: 0.375rem; font-size: 1rem; font-weight: 700; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.1);">Instalar Aplicação</strong>
+                        <small style="opacity: 1; color: rgba(255, 255, 255, 0.95); font-size: 0.875rem; font-weight: 500;">Acesso rápido sem navegador</small>
                     </div>
-                    <button onclick="installPWA()" style="background: white; color: #667eea; border: none; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer;">
+                    <button onclick="installPWA()" style="background: white; color: #5B68F4; border: none; padding: 0.625rem 1.25rem; border-radius: 8px; font-weight: 700; font-size: 0.9375rem; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: all 0.2s ease; white-space: nowrap;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.15)'">
                         Instalar
                     </button>
-                    <button onclick="dismissInstall()" style="background: transparent; color: white; border: 1px solid rgba(255,255,255,0.3); padding: 0.5rem; border-radius: 6px; cursor: pointer; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+                    <button onclick="dismissInstall()" style="background: rgba(255, 255, 255, 0.15); color: white; border: 2px solid rgba(255, 255, 255, 0.4); padding: 0.5rem; border-radius: 8px; cursor: pointer; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 700; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(255, 255, 255, 0.25)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.15)'">
                         ✕
                     </button>
                 </div>
@@ -826,6 +778,46 @@ $schoolSettings = $settingModel->getAll();
         // Verificar posição inicial
         toggleBackToTop();
     })();
+    
+    // Smooth scroll para links com anchor (#)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href === '#') return; // Ignora # vazio
+            
+            e.preventDefault();
+            const targetId = href.substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                // Atualizar URL sem scroll
+                history.pushState(null, null, href);
+            }
+        });
+    });
+    
+    // Scroll automático se URL tiver hash ao carregar
+    window.addEventListener('load', function() {
+        if (window.location.hash) {
+            setTimeout(() => {
+                const targetElement = document.querySelector(window.location.hash);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }, 100);
+        }
+    });
     </script>
+    
+    <!-- Hero Background Fix - Garante que imagens permaneçam visíveis -->
+    <script src="<?= $asset('js/hero-background-fix.js') ?>?v=<?= filemtime(PUBLIC_PATH . '/assets/js/hero-background-fix.js') ?>"></script>
 </body>
 </html>

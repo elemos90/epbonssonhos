@@ -1,0 +1,432 @@
+/* ============================================
+   MOBILE CENTER OVERRIDE - FORÇA MÁXIMA
+   Centralização absoluta para mobile
+   Carregado APÓS o bundle para override total
+   ============================================ */
+
+/* ============================================
+   MOBILE - Centralização Forçada Total
+   ============================================ */
+
+@media screen and (max-width: 768px) {
+    
+    /* ============================================
+       HERO CONTAINER - Resetar Grid
+       ============================================ */
+    
+    /* Forçar container a usar flexbox, não grid */
+    .hero-container .container,
+    .hero-container.active .container,
+    .hero .hero-container .container,
+    section.hero .hero-container .container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        grid-template-columns: none !important;
+        grid-template-rows: none !important;
+        grid-gap: 0 !important;
+        gap: 0 !important;
+        text-align: center !important;
+    }
+    
+    /* ============================================
+       HERO CONTENT - Centralizado
+       ============================================ */
+    
+    /* Content block centralizado */
+    .hero-content,
+    .container .hero-content,
+    /* Container interno - flexbox centralizado verticalmente */
+    .hero-container .container,
+    .hero-container.active .container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 1rem !important;
+        margin: auto 0 !important;
+        grid-template-columns: none !important;
+        grid-template-rows: none !important;
+        grid-gap: 0 !important;
+        gap: 1.5rem !important;
+        /* Centralizado verticalmente no espaço disponível */
+    }
+    
+    /* Hero section - centralização vertical REAL */
+    .hero,
+    section.hero {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 550px !important;
+    }
+    
+    /* Hero container - flexbox centralizado */
+    .hero-container,
+    .hero-container.active,
+    .hero .hero-container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        padding: 2rem 1rem !important;
+        flex: 1 !important;
+    }
+    
+    /* ============================================
+       TÍTULO - Centralizado
+       ============================================ */
+    
+    /* H1 Hero Title */
+    h1.hero-title,
+    .hero-title,
+    .hero-content h1,
+    .hero-content .hero-title,
+    .hero-container h1.hero-title {
+        text-align: center !important;
+        display: block !important;
+        width: 100% !important;
+        margin: 0 auto 1rem auto !important;
+        padding: 0 0.5rem !important;
+        font-size: clamp(1.75rem, 7vw, 2.5rem) !important;
+        line-height: 1.3 !important;
+    }
+    
+    /* Spans highlight dentro do título */
+    .hero-title span,
+    .hero-title .highlight,
+    h1.hero-title span.highlight {
+        display: inline !important;
+        text-align: center !important;
+    }
+    
+    /* ============================================
+       SUBTÍTULO - Centralizado
+       ============================================ */
+    
+    /* Paragraph subtitle */
+    p.hero-subtitle,
+    .hero-subtitle,
+    .hero-content p,
+    .hero-content .hero-subtitle,
+    .hero-container p.hero-subtitle {
+        text-align: center !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: 90% !important;
+        margin: 0 auto 1.5rem auto !important;
+        padding: 0 0.5rem !important;
+        font-size: clamp(0.9375rem, 4vw, 1.125rem) !important;
+        line-height: 1.6 !important;
+    }
+    
+    /* ============================================
+       BOTÕES - Centralizados em Coluna
+       ============================================ */
+    
+    /* Container de botões */
+    .hero-buttons,
+    .hero-content .hero-buttons,
+    div.hero-buttons,
+    .hero-container .hero-buttons {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        max-width: 300px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        gap: 1rem !important;
+    }
+    
+    /* Botões individuais - largura total */
+    .hero-buttons a,
+    .hero-buttons .btn,
+    .hero-buttons a.btn,
+    .hero-buttons .btn-primary,
+    .hero-buttons .btn-outline,
+    .hero-buttons .btn-large {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        margin: 0 !important;
+        padding: 0.875rem 2rem !important;
+    }
+    
+    /* ============================================
+       IMAGEM - Ocultar Completamente
+       ============================================ */
+    
+    /* Remover imagem lateral em mobile */
+    .hero-image,
+    .hero-container .hero-image,
+    .container .hero-image,
+    div.hero-image {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        position: absolute !important;
+        left: -9999px !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+    
+    /* ============================================
+       ESPAÇAMENTO - Otimizado
+       ============================================ */
+    
+    /* Container com padding balanceado */
+    .hero-container .container {
+        padding-top: 1rem !important;
+        padding-bottom: 2rem !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    
+    /* Espaçamento entre elementos */
+    .hero-content > * {
+        margin-top: 0 !important;
+    }
+    
+    .hero-content > * + * {
+        margin-top: 0 !important;
+    }
+    
+    /* ============================================
+       HERO ALTURA - Garantir espaço suficiente
+       ============================================ */
+    
+    /* Hero com altura mínima adequada */
+    .hero,
+    section.hero {
+        min-height: 550px !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    
+    /* Container hero com altura automática e centralização vertical */
+    .hero-container,
+    .hero-container.active {
+        min-height: 550px !important;
+        height: auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding-top: 3rem !important;
+        padding-bottom: 3.5rem !important;
+        overflow: visible !important;
+    }
+    
+    /* Garantir que nada corte os botões */
+    .hero-buttons {
+        margin-bottom: 1.5rem !important;
+        overflow: visible !important;
+    }
+    
+    /* ============================================
+       INDICADORES - Ajustar posição
+       ============================================ */
+    
+    /* Indicadores de slides abaixo dos botões */
+    .hero-indicators,
+    .hero .hero-indicators {
+        position: absolute !important;
+        bottom: 1.5rem !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        z-index: 10 !important;
+        margin: 0 !important;
+    }
+    
+    /* Garantir espaço para indicadores */
+    .hero-container .container {
+        margin-bottom: 3rem !important;
+    }
+    
+    /* ============================================
+       IMAGENS DE FUNDO - Garantir Visibilidade
+       ============================================ */
+    
+    /* Hero background e slides - MOSTRAR imagens */
+    .hero-background,
+    .hero .hero-background {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+    }
+    
+    /* Hero slides - FORÇAR MOSTRAR imagens de fundo */
+    .hero-slide,
+    .hero-background .hero-slide,
+    .hero-slide[style*="background-image"],
+    div.hero-slide {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        /* CRÍTICO: Não remover background-image */
+    }
+    
+    /* OVERRIDE ESPECÍFICO: Garantir que imagens inline não sejam bloqueadas */
+    .hero-slide[style],
+    .hero-background .hero-slide[style] {
+        background-image: inherit !important;
+        /* Permite que o style inline defina a imagem */
+    }
+    
+    /* Slide ativo */
+    .hero-slide.active {
+        opacity: 1 !important;
+        visibility: visible !important;
+        z-index: 1 !important;
+    }
+    
+    /* Overlay MUITO SUAVE para ver imagem de fundo */
+    .hero-slide::after {
+        background: rgba(0, 0, 0, 0.15) !important;
+        /* Overlay bem leve - deixa imagem visível */
+    }
+    
+    /* ============================================
+       TEXTO - Sombra forte para legibilidade
+       ============================================ */
+    
+    /* Título com sombra MUITO forte */
+    .hero-title,
+    h1.hero-title {
+        text-shadow: 
+            0 2px 8px rgba(0, 0, 0, 0.8),
+            0 4px 16px rgba(0, 0, 0, 0.6),
+            0 1px 3px rgba(0, 0, 0, 0.9) !important;
+        color: #FFFFFF !important;
+    }
+    
+    /* Subtítulo com sombra forte */
+    .hero-subtitle,
+    p.hero-subtitle {
+        text-shadow: 
+            0 2px 6px rgba(0, 0, 0, 0.8),
+            0 3px 12px rgba(0, 0, 0, 0.6),
+            0 1px 3px rgba(0, 0, 0, 0.9) !important;
+        color: #FFFFFF !important;
+    }
+    
+    /* Botões com sombra para destaque */
+    .hero-buttons .btn {
+        box-shadow: 
+            0 4px 12px rgba(0, 0, 0, 0.4),
+            0 2px 6px rgba(0, 0, 0, 0.3) !important;
+    }
+}
+
+/* ============================================
+   PHONES PEQUENOS - Ajustes Adicionais
+   ============================================ */
+
+@media screen and (max-width: 480px) {
+    
+    /* Altura balanceada para phones pequenos */
+    .hero,
+    section.hero {
+        min-height: 580px !important;
+    }
+    
+    .hero-container,
+    .hero-container.active {
+        min-height: 580px !important;
+        padding-top: 2.5rem !important;
+        padding-bottom: 4rem !important;
+    }
+    
+    /* Container interno com menos padding top */
+    .hero-container .container {
+        padding-top: 0.5rem !important;
+        padding-bottom: 2rem !important;
+    }
+    
+    /* Título menor */
+    .hero-title,
+    h1.hero-title {
+        font-size: 1.75rem !important;
+        padding: 0 0.75rem !important;
+    }
+    
+    /* Subtítulo menor */
+    .hero-subtitle,
+    p.hero-subtitle {
+        font-size: 0.9375rem !important;
+        max-width: 95% !important;
+    }
+    
+    /* Botões menores */
+    .hero-buttons {
+        max-width: 280px !important;
+        margin-bottom: 2.5rem !important;
+    }
+    
+    .hero-buttons .btn {
+        padding: 0.75rem 1.5rem !important;
+        font-size: 0.9375rem !important;
+    }
+    
+    /* Indicadores ainda mais abaixo */
+    .hero-indicators,
+    .hero .hero-indicators {
+        bottom: 1rem !important;
+    }
+}
+
+/* ============================================
+   TABLET - Manter Centralizado
+   ============================================ */
+
+@media screen and (min-width: 481px) and (max-width: 768px) {
+    
+    /* Botões ligeiramente maiores em tablets */
+    .hero-buttons {
+        max-width: 340px !important;
+    }
+    
+    .hero-title {
+        font-size: 2.25rem !important;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.0625rem !important;
+        max-width: 85% !important;
+    }
+}
+
+/* ============================================
+   DEBUG - Remover após confirmar funcionamento
+   ============================================ */
+
+@media screen and (max-width: 768px) {
+    /* Highlight visual temporário para verificar centralização */
+    /* .hero-container .container {
+        outline: 2px dashed red !important;
+    }
+    
+    .hero-content {
+        outline: 2px dashed blue !important;
+    }
+    
+    .hero-buttons {
+        outline: 2px dashed green !important;
+    } */
+}

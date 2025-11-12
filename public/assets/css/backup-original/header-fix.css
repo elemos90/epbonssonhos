@@ -1,0 +1,102 @@
+/* ============================================
+   HEADER FIX - Mobile e Responsividade
+   ============================================ */
+
+/* Garantir fonte moderna e compacta */
+.site-header {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Logo com nome responsivo - FORÇAR em mobile */
+@media (max-width: 768px) {
+    .logo-text-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    
+    .logo-text-wrapper .logo-text-full {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+    
+    .logo-text-wrapper .logo-text-short {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        font-size: 0.875rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.05em !important;
+        color: var(--gray-900) !important;
+    }
+    
+    /* Garantir que o botão mobile apareça */
+    .mobile-menu-toggle {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 1001 !important;
+    }
+    
+    /* Ocultar nav desktop em mobile */
+    .main-nav {
+        display: none !important;
+    }
+    
+    .main-nav.active {
+        display: block !important;
+    }
+}
+
+/* Desktop - Garantir nav visível */
+@media (min-width: 769px) {
+    .logo-text-wrapper .logo-text-full {
+        display: block !important;
+    }
+    
+    .logo-text-wrapper .logo-text-short {
+        display: none !important;
+    }
+    
+    .mobile-menu-toggle {
+        display: none !important;
+    }
+    
+    .main-nav {
+        display: flex !important;
+    }
+}
+
+/* Links do nav mais compactos e modernos */
+.nav-link {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    padding: 0.5rem 0.75rem !important;
+    letter-spacing: 0.01em !important;
+}
+
+/* Ajustar gap entre links */
+.main-nav ul {
+    gap: 0.25rem !important;
+}
+
+/* Header actions compactas */
+.header-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+}
+
+/* Mobile muito pequeno */
+@media (max-width: 480px) {
+    .logo-text-short {
+        font-size: 0.8125rem !important;
+    }
+    
+    .header-actions {
+        gap: 0.25rem !important;
+    }
+}

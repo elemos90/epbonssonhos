@@ -112,10 +112,8 @@ button.btn-primary {
     background-image: none !important;
 }
 
-.hero-background {
-    background: #F8FAFC !important;
-    background-image: none !important;
-}
+/* Hero background - PERMITIR imagens de fundo do admin */
+/* .hero-background agora pode ter imagens de fundo */
 
 /* Hero slide overlay */
 .hero-slide::after {

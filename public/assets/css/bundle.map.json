@@ -1,0 +1,117 @@
+{
+    "generated_at": "2025-11-12 15:01:51",
+    "files_count": 27,
+    "original_size_kb": 231.1,
+    "minified_size_kb": 134.37,
+    "reduction_percent": 41.86,
+    "files": [
+        {
+            "name": "main.css",
+            "size_kb": 26.66
+        },
+        {
+            "name": "responsive.css",
+            "size_kb": 12.54
+        },
+        {
+            "name": "components.css",
+            "size_kb": 7.22
+        },
+        {
+            "name": "backgrounds.css",
+            "size_kb": 4.54
+        },
+        {
+            "name": "improvements.css",
+            "size_kb": 7.15
+        },
+        {
+            "name": "calendar.css",
+            "size_kb": 8.36
+        },
+        {
+            "name": "calendar-layout-fix.css",
+            "size_kb": 8.27
+        },
+        {
+            "name": "header-fix.css",
+            "size_kb": 2.39
+        },
+        {
+            "name": "header-dropdown.css",
+            "size_kb": 5.62
+        },
+        {
+            "name": "hero-dynamic.css",
+            "size_kb": 2.32
+        },
+        {
+            "name": "hero-enhanced.css",
+            "size_kb": 12.53
+        },
+        {
+            "name": "hero-soft-background.css",
+            "size_kb": 6.68
+        },
+        {
+            "name": "hero-fullscreen.css",
+            "size_kb": 5.25
+        },
+        {
+            "name": "hero-image-alignment.css",
+            "size_kb": 10.1
+        },
+        {
+            "name": "hero-alignment-fix.css",
+            "size_kb": 6.94
+        },
+        {
+            "name": "hero-mobile-enhanced.css",
+            "size_kb": 12.06
+        },
+        {
+            "name": "hero-mobile-force.css",
+            "size_kb": 1.11
+        },
+        {
+            "name": "hero-mobile-side-image-bg.css",
+            "size_kb": 1.67
+        },
+        {
+            "name": "hero-mobile-center-fix.css",
+            "size_kb": 7.94
+        },
+        {
+            "name": "logo-enhanced.css",
+            "size_kb": 9.26
+        },
+        {
+            "name": "courses-enhanced.css",
+            "size_kb": 10.83
+        },
+        {
+            "name": "lucide-icons.css",
+            "size_kb": 10.18
+        },
+        {
+            "name": "dark-mode-fixes.css",
+            "size_kb": 11.03
+        },
+        {
+            "name": "back-to-top-fix.css",
+            "size_kb": 5.36
+        },
+        {
+            "name": "no-gradients.css",
+            "size_kb": 13.6
+        },
+        {
+            "name": "professional-compact.css",
+            "size_kb": 10.67
+        },
+        {
+            "name": "sharp-professional.css",
+            "size_kb": 10.82
+        }
+    ]
+}

@@ -1,0 +1,629 @@
+/* ============================================
+   SHARP PROFESSIONAL - Ângulos Retos
+   Estilo profissional sem bordas arredondadas
+   ============================================ */
+
+/* ============================================
+   BOTÕES - Ângulos Retos
+   ============================================ */
+
+/* Todos os botões */
+button,
+.btn,
+.button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+.cta-btn,
+.btn-primary,
+.btn-secondary,
+.btn-outline,
+.btn-success,
+.btn-danger,
+.btn-warning,
+.btn-info,
+.btn-light,
+.btn-dark,
+.action-btn,
+.hero-btn,
+.course-btn,
+.contact-btn,
+.submit-btn,
+.back-to-top,
+.header-icon-btn,
+.mobile-menu-toggle,
+.theme-toggle,
+.notification-btn,
+.pagination-btn,
+.filter-btn,
+.upload-btn,
+.delete-btn,
+.edit-btn,
+.save-btn,
+.cancel-btn,
+.close-btn {
+    border-radius: 0 !important;
+}
+
+/* Botões em grupos */
+.btn-group button,
+.button-group button,
+.action-buttons button {
+    border-radius: 0 !important;
+}
+
+/* Botões flutuantes */
+.fixed-ctas .cta-btn,
+.floating-btn,
+.fab {
+    border-radius: 0 !important;
+}
+
+/* Badges e Pills */
+.badge,
+.pill,
+.tag,
+.label,
+.chip,
+.badge-count,
+.notification-badge,
+.status-badge {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   CARDS - Ângulos Retos
+   ============================================ */
+
+/* Todos os cards */
+.card,
+.course-card,
+.notice-card,
+.event-card,
+.teacher-card,
+.student-card,
+.admin-card,
+.info-card,
+.stat-card,
+.dashboard-card,
+.profile-card,
+.preview-card,
+.grid-item,
+.list-item,
+.panel,
+.widget,
+.box,
+.container-card {
+    border-radius: 0 !important;
+}
+
+/* Headers e Footers de Cards */
+.card-header,
+.card-footer,
+.card-body,
+.card-content,
+.card-image,
+.card-title-wrapper {
+    border-radius: 0 !important;
+}
+
+/* Cards especiais */
+.feature-card,
+.highlight-card,
+.promo-card,
+.testimonial-card,
+.gallery-card {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   IMAGENS - Ângulos Retos
+   ============================================ */
+
+/* Todas as imagens */
+img,
+.image,
+.img,
+.photo,
+.picture,
+.thumbnail,
+.avatar,
+.profile-pic,
+.logo,
+.icon-image,
+.gallery-image,
+.post-image,
+.featured-image,
+.attachment-image {
+    border-radius: 0 !important;
+}
+
+/* Containers de imagens */
+.image-container,
+.image-wrapper,
+.img-container,
+.img-wrapper,
+.photo-container,
+.picture-wrapper,
+.media-container,
+.figure {
+    border-radius: 0 !important;
+}
+
+/* Hero images */
+.hero-image,
+.hero-slide,
+.hero-background,
+.slider-image,
+.banner-image {
+    border-radius: 0 !important;
+}
+
+/* Preview de imagens */
+.image-preview,
+.img-preview,
+.preview-thumbnail {
+    border-radius: 0 !important;
+}
+
+.image-preview img,
+.img-preview img {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   FORMULÁRIOS - Ângulos Retos
+   ============================================ */
+
+/* Inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"],
+input[type="file"],
+textarea,
+select,
+.form-control,
+.form-input,
+.input-field {
+    border-radius: 0 !important;
+}
+
+/* Color pickers */
+input[type="color"] {
+    border-radius: 0 !important;
+}
+
+/* Checkboxes e Radio (manter funcionalidade mas quadrados) */
+input[type="checkbox"],
+input[type="radio"] {
+    border-radius: 0 !important;
+}
+
+/* Form groups */
+.form-group,
+.input-group,
+.form-row {
+    border-radius: 0 !important;
+}
+
+/* Input addons */
+.input-group-prepend,
+.input-group-append,
+.input-addon {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   MODALS E DROPDOWNS - Ângulos Retos
+   ============================================ */
+
+/* Modals */
+.modal,
+.modal-content,
+.modal-dialog,
+.modal-header,
+.modal-body,
+.modal-footer,
+.dialog,
+.popup,
+.overlay-content {
+    border-radius: 0 !important;
+}
+
+/* Dropdowns */
+.dropdown,
+.dropdown-menu,
+.dropdown-content,
+.select-dropdown,
+.menu-dropdown,
+.notifications-dropdown {
+    border-radius: 0 !important;
+}
+
+/* Tooltips e Popovers */
+.tooltip,
+.tooltip-content,
+.popover,
+.popover-content,
+.hint,
+.info-box {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   ALERTAS E MENSAGENS - Ângulos Retos
+   ============================================ */
+
+/* Alerts */
+.alert,
+.alert-success,
+.alert-error,
+.alert-warning,
+.alert-info,
+.message,
+.notification,
+.toast,
+.snackbar,
+.flash-message {
+    border-radius: 0 !important;
+}
+
+/* Progress bars */
+.progress,
+.progress-bar,
+.loader,
+.loading-bar {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   NAVEGAÇÃO - Ângulos Retos
+   ============================================ */
+
+/* Header */
+.site-header,
+.header,
+.navbar,
+.nav,
+.navigation {
+    border-radius: 0 !important;
+}
+
+/* Menu items */
+.nav-link,
+.menu-item,
+.nav-item {
+    border-radius: 0 !important;
+}
+
+/* Breadcrumbs */
+.breadcrumb,
+.breadcrumb-item {
+    border-radius: 0 !important;
+}
+
+/* Pagination */
+.pagination,
+.pagination-item,
+.page-link {
+    border-radius: 0 !important;
+}
+
+/* Tabs */
+.tabs,
+.tab,
+.tab-item,
+.tab-content,
+.tab-pane {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   TABELAS - Ângulos Retos
+   ============================================ */
+
+/* Tables */
+table,
+.table,
+.data-table,
+thead,
+tbody,
+tfoot,
+tr,
+th,
+td {
+    border-radius: 0 !important;
+}
+
+.table-wrapper,
+.table-container {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   FOOTER - Ângulos Retos
+   ============================================ */
+
+.site-footer,
+.footer,
+.footer-section,
+.footer-widget {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   ADMIN - Ângulos Retos
+   ============================================ */
+
+/* Sidebar */
+.admin-sidebar,
+.sidebar,
+.side-panel {
+    border-radius: 0 !important;
+}
+
+/* Dashboard */
+.dashboard,
+.dashboard-grid,
+.dashboard-item {
+    border-radius: 0 !important;
+}
+
+/* Stat boxes */
+.stat-box,
+.metric-card,
+.kpi-card {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   ESPECIAIS - Ângulos Retos
+   ============================================ */
+
+/* Calendário */
+.calendar,
+.calendar-day,
+.calendar-event,
+.event-item {
+    border-radius: 0 !important;
+}
+
+/* Quadro de Honra */
+.honor-card,
+.student-item,
+.achievement-badge {
+    border-radius: 0 !important;
+}
+
+/* Gallery */
+.gallery,
+.gallery-item,
+.lightbox,
+.lightbox-content {
+    border-radius: 0 !important;
+}
+
+/* Video players */
+.video-container,
+.video-player,
+.media-player {
+    border-radius: 0 !important;
+}
+
+/* Search */
+.search-box,
+.search-input,
+.search-results,
+.search-item {
+    border-radius: 0 !important;
+}
+
+/* Filters */
+.filter-container,
+.filter-group,
+.filter-option {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   ELEMENTOS ESPECÍFICOS - Override
+   ============================================ */
+
+/* Logo wrapper (se tiver) */
+.logo-wrapper,
+.logo-container {
+    border-radius: 0 !important;
+}
+
+/* Social links */
+.social-links a,
+.social-icon {
+    border-radius: 0 !important;
+}
+
+/* Color picker preview */
+.color-preview,
+.color-box,
+.swatch {
+    border-radius: 0 !important;
+}
+
+/* File upload */
+.file-upload,
+.upload-zone,
+.drop-zone {
+    border-radius: 0 !important;
+}
+
+/* Accordions */
+.accordion,
+.accordion-item,
+.accordion-header,
+.accordion-body {
+    border-radius: 0 !important;
+}
+
+/* Carousels */
+.carousel,
+.carousel-item,
+.carousel-control,
+.carousel-indicator {
+    border-radius: 0 !important;
+}
+
+/* Steps / Stepper */
+.stepper,
+.step,
+.step-item {
+    border-radius: 0 !important;
+}
+
+/* Lists */
+.list-group,
+.list-group-item {
+    border-radius: 0 !important;
+}
+
+/* Dividers (se tiverem border-radius) */
+.divider,
+.separator {
+    border-radius: 0 !important;
+}
+
+/* Overlays */
+.overlay,
+.backdrop,
+.mask {
+    border-radius: 0 !important;
+}
+
+/* Spinners e loaders (manter quadrados) */
+.spinner,
+.loader-icon {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   PSEUDO-ELEMENTOS - Ângulos Retos
+   ============================================ */
+
+/* Before e After */
+*::before,
+*::after {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   SOMBRAS - Ajuste para ângulos retos
+   ============================================ */
+
+/* 
+   Manter sombras mas ajustar para visual mais sharp
+   Sombras com menos blur parecem mais profissionais com ângulos retos
+*/
+
+.card,
+.course-card,
+.notice-card,
+.event-card {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 
+                0 1px 2px rgba(0, 0, 0, 0.10) !important;
+}
+
+.card:hover,
+.course-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15), 
+                0 2px 4px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Botões - sombra mais definida */
+.btn,
+.button,
+button {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn:hover,
+.button:hover,
+button:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* ============================================
+   TRANSIÇÕES - Manter suaves
+   ============================================ */
+
+/* Manter transições para hover states */
+button,
+.btn,
+.card,
+.course-card,
+a,
+.link {
+    transition: all 0.2s ease !important;
+}
+
+/* ============================================
+   RESPONSIVE - Manter ângulos retos em todos os tamanhos
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Garantir que em mobile também não haja border-radius */
+    * {
+        border-radius: 0 !important;
+    }
+}
+
+/* ============================================
+   DARK MODE - Manter consistência
+   ============================================ */
+
+[data-theme="dark"] *,
+[data-theme="dark"] *::before,
+[data-theme="dark"] *::after {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   EXCEÇÕES - Elementos que DEVEM permanecer quadrados
+   ============================================ */
+
+/* Range sliders (manter funcionalidade) */
+input[type="range"] {
+    border-radius: 0 !important;
+}
+
+/* Progress indicators circulares podem ficar quadrados também */
+.progress-circle,
+.circular-progress {
+    border-radius: 0 !important;
+}
+
+/* ============================================
+   NOTAS IMPORTANTES
+   ============================================ */
+
+/*
+Este arquivo sobrescreve TODOS os border-radius do site
+para criar um visual mais profissional e corporativo.
+
+Benefícios:
+✓ Visual mais sério e profissional
+✓ Consistência total no design
+✓ Alinhamento com tendências de design moderno
+✓ Foco no conteúdo, não em decorações
+
+Aplicação:
+- Incluir APÓS todos os outros CSS
+- Usa !important para garantir precedência
+- Aplica-se a todos os elementos e pseudo-elementos
+*/

@@ -31,9 +31,8 @@ $schoolSettings = $settingModel->getAll();
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="<?= $asset('images/favicon.png') ?>">
     
-    <!-- CSS Admin -->
-    <link rel="stylesheet" href="<?= $asset('css/admin.css') ?>?v=<?= time() ?>">
-    <link rel="stylesheet" href="<?= $asset('css/hero-admin.css') ?>?v=<?= time() ?>">
+    <!-- CSS Admin Consolidado -->
+    <link rel="stylesheet" href="<?= $asset('css/admin-consolidated.css') ?>?v=<?= filemtime(PUBLIC_PATH . '/assets/css/admin-consolidated.css') ?>">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

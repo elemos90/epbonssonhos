@@ -1,0 +1,271 @@
+/* ============================================
+   HERO ALIGNMENT FIX - Força total
+   Garante que TODOS os slides tenham alinhamento consistente
+   ============================================ */
+
+/* ============================================
+   NIVEL 1 - Container principal
+   ============================================ */
+
+/* Forçar alinhamento em TODOS os hero-containers */
+.hero-container,
+.hero-container.active,
+section.hero .hero-container,
+.hero .hero-container {
+    display: flex !important;
+    align-items: center !important; /* Container flex centralizado */
+    justify-content: center !important;
+    padding: 4rem 0 !important;
+}
+
+/* ============================================
+   NIVEL 2 - Grid interno
+   ============================================ */
+
+/* FORÇAR grid com alinhamento ao topo */
+.hero-container .container,
+.hero-container.active .container,
+section.hero .hero-container .container,
+.hero .hero-container .container {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 3rem !important;
+    align-items: start !important;
+    align-content: start !important;
+    width: 100% !important;
+    max-width: var(--container-width, 1200px) !important;
+}
+
+/* ============================================
+   NIVEL 3 - Hero Content
+   ============================================ */
+
+.hero-content,
+.hero-container .hero-content,
+.hero-container.active .hero-content {
+    max-width: 600px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    align-self: start !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+/* ============================================
+   NIVEL 4 - Hero Image (CRÍTICO)
+   ============================================ */
+
+/* Forçar imagem ao topo com máxima especificidade */
+.hero-image,
+.hero-container .hero-image,
+.hero-container.active .hero-image,
+section.hero .hero-container .hero-image,
+.hero .hero-container .hero-image {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    align-self: start !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: -0.5rem !important; /* Ajuste fino */
+    margin-bottom: 0 !important;
+    height: auto !important;
+    width: 100% !important;
+}
+
+/* ============================================
+   NIVEL 5 - IMG tag (SUPER CRÍTICO)
+   ============================================ */
+
+/* Forçar imagem img ao topo absoluto */
+.hero-image img,
+.hero-container .hero-image img,
+.hero-container.active .hero-image img,
+section.hero .hero-container .hero-image img,
+.hero .hero-container .hero-image img {
+    width: 100% !important;
+    max-width: 500px !important;
+    height: auto !important;
+    display: block !important;
+    object-fit: contain !important;
+    object-position: top center !important;
+    align-self: flex-start !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    transform-origin: top center !important;
+}
+
+/* ============================================
+   SOBRESCREVER animações que podem atrapalhar
+   ============================================ */
+
+/* Desabilitar float animation que pode desalinhar */
+.hero-image img {
+    animation: none !important;
+}
+
+/* Animação alternativa super sutil */
+@keyframes heroImageFloat {
+    0%, 100% { 
+        transform: translateY(0);
+    }
+    50% { 
+        transform: translateY(-5px);
+    }
+}
+
+.hero-image img {
+    animation: heroImageFloat 8s ease-in-out infinite !important;
+}
+
+/* ============================================
+   GARANTIR que slides inativos também se preparem
+   ============================================ */
+
+.hero-container:not(.active) .container {
+    display: grid !important;
+    align-items: start !important;
+}
+
+.hero-container:not(.active) .hero-image {
+    align-self: start !important;
+    margin-top: -0.5rem !important;
+}
+
+.hero-container:not(.active) .hero-image img {
+    object-position: top center !important;
+}
+
+/* ============================================
+   REMOVER qualquer padding/margin conflitante
+   ============================================ */
+
+.hero-container .container > * {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+.hero-content {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.hero-image {
+    padding-top: 0 !important;
+}
+
+/* Exceção para o ajuste fino */
+.hero-image {
+    margin-top: -0.5rem !important;
+}
+
+/* ============================================
+   RESPONSIVE - Manter alinhamento
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .hero-container .container {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+        align-items: center !important;
+    }
+    
+    .hero-image {
+        order: -1 !important;
+        margin-top: 0 !important;
+        max-width: 400px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    
+    .hero-content {
+        text-align: center !important;
+        align-items: center !important;
+        max-width: 100% !important;
+    }
+    
+    .hero-buttons {
+        justify-content: center !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-image {
+        display: none !important;
+    }
+    
+    .hero-container .container {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ============================================
+   DEBUG - Remover se necessário
+   ============================================ */
+
+/* Outline para debug (comentar em produção) */
+/*
+.hero-container .container {
+    outline: 2px solid red;
+}
+
+.hero-content {
+    outline: 2px solid blue;
+}
+
+.hero-image {
+    outline: 2px solid green;
+}
+*/
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+
+[data-theme="dark"] .hero-container .container {
+    align-items: start !important;
+}
+
+[data-theme="dark"] .hero-image {
+    align-self: start !important;
+    margin-top: -0.5rem !important;
+}
+
+[data-theme="dark"] .hero-image img {
+    object-position: top center !important;
+}
+
+/* ============================================
+   NOTAS FINAIS
+   ============================================ */
+
+/*
+Este arquivo usa máxima especificidade CSS para garantir
+que TODOS os slides do hero tenham alinhamento consistente.
+
+Estratégia:
+1. Múltiplos seletores para cada regra
+2. !important em tudo
+3. Sobrescrever animações conflitantes
+4. Preparar slides inativos
+5. Remover qualquer padding/margin extra
+
+Ordem de carregamento:
+- Deve ser o ÚLTIMO CSS carregado
+- Sobrescreve tudo anterior
+
+Problema resolvido:
+- Alguns slides alinhados, outros não
+- Inconsistência entre slides
+
+Solução:
+- Regras ultra específicas
+- Alinhamento forçado em todos os casos
+- object-position: top center
+- align-items: start no grid
+*/

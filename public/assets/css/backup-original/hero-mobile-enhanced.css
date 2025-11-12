@@ -1,0 +1,445 @@
+/* ============================================
+   HERO MOBILE ENHANCED - Apenas background
+   Ocultar imagem lateral e mostrar apenas fundo
+   ============================================ */
+
+/* ============================================
+   DESKTOP - Manter comportamento normal
+   ============================================ */
+
+@media (min-width: 769px) {
+    /* Desktop mantém tudo normal */
+    .hero-image {
+        display: flex !important;
+    }
+}
+
+/* ============================================
+   MOBILE - Apenas background
+   ============================================ */
+
+@media (max-width: 768px) {
+    
+    /* ============================================
+       OCULTAR imagem lateral completamente
+       ============================================ */
+    
+    /* Forçar ocultação total da imagem lateral */
+    .hero-image,
+    .hero-container .hero-image,
+    .hero-container.active .hero-image,
+    section.hero .hero-image {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        position: absolute !important;
+        left: -9999px !important;
+    }
+    
+    /* Garantir que a imagem img também não apareça */
+    .hero-image img,
+    .hero-container .hero-image img {
+        display: none !important;
+        visibility: hidden !important;
+    }
+    
+    /* ============================================
+       BACKGROUND - Side image como fundo em mobile
+       ============================================ */
+    
+    /* Hero ocupa altura adequada */
+    .hero {
+        min-height: calc(100vh - 70px) !important;
+        height: auto !important;
+        position: relative !important;
+    }
+    
+    /* Background slide visível */
+    .hero-background {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    .hero-slide {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+    }
+    
+    /* Side image como background em mobile (aplicado via JS) */
+    .hero-slide.mobile-side-bg {
+        background-size: cover !important;
+        background-position: center center !important;
+    }
+    
+    .hero-slide.active {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    
+    /* ============================================
+       LAYOUT - Grid de 1 coluna
+       ============================================ */
+    
+    /* Container do hero - 1 coluna centralizada */
+    .hero-container,
+    .hero-container.active {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+    
+    .hero-container .container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 2rem 1.5rem !important;
+        margin: 0 auto !important;
+        grid-template-columns: 1fr !important; /* Sobrescrever grid */
+    }
+    
+    /* ============================================
+       CONTEÚDO - PERFEITAMENTE CENTRALIZADO
+       ============================================ */
+    
+    /* Hero content centralizado */
+    .hero-content,
+    .hero-container .hero-content {
+        max-width: 100% !important;
+        width: 100% !important;
+        text-align: center !important;
+        align-items: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        padding: 0 1.5rem !important;
+        margin: 0 auto !important;
+    }
+    
+    /* Título centralizado */
+    .hero-title,
+    .hero-container .hero-title {
+        text-align: center !important;
+        font-size: clamp(1.75rem, 7vw, 2.25rem) !important;
+        line-height: 1.2 !important;
+        margin-bottom: 1rem !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    
+    /* Highlight também centralizado */
+    .hero-title .highlight,
+    .hero-container .hero-title .highlight {
+        display: inline !important;
+        text-align: center !important;
+    }
+    
+    /* Subtitle centralizado */
+    .hero-subtitle,
+    .hero-container .hero-subtitle {
+        text-align: center !important;
+        font-size: clamp(0.9375rem, 4vw, 1.0625rem) !important;
+        line-height: 1.6 !important;
+        margin-bottom: 1.5rem !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        max-width: 95% !important;
+        width: 100% !important;
+    }
+    
+    /* Botões centralizados */
+    .hero-buttons,
+    .hero-container .hero-buttons {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 1rem !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+    }
+    
+    .hero-buttons .btn,
+    .hero-container .hero-buttons .btn {
+        width: 100% !important;
+        max-width: 280px !important;
+        text-align: center !important;
+        justify-content: center !important;
+        display: inline-flex !important;
+        margin: 0 auto !important;
+    }
+    
+    /* ============================================
+       OVERLAY - Melhorar legibilidade
+       ============================================ */
+    
+    /* Overlay mais escuro para melhor contraste */
+    .hero-slide::after {
+        content: '' !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        background: rgba(0, 0, 0, 0.4) !important;
+        z-index: 1 !important;
+        pointer-events: none !important;
+    }
+    
+    /* Conteúdo acima do overlay */
+    .hero-container {
+        position: relative !important;
+        z-index: 2 !important;
+    }
+    
+    /* ============================================
+       TEXTO - Sombra para legibilidade
+       ============================================ */
+    
+    /* Título com sombra forte */
+    .hero-title {
+        text-shadow: 
+            0 2px 8px rgba(0, 0, 0, 0.6),
+            0 4px 16px rgba(0, 0, 0, 0.4) !important;
+        color: #FFFFFF !important;
+    }
+    
+    /* Highlight também com sombra */
+    .hero-title .highlight {
+        text-shadow: 
+            0 2px 8px rgba(0, 0, 0, 0.6),
+            0 4px 16px rgba(0, 0, 0, 0.4) !important;
+    }
+    
+    /* Subtitle com sombra */
+    .hero-subtitle {
+        text-shadow: 
+            0 1px 4px rgba(0, 0, 0, 0.6),
+            0 2px 8px rgba(0, 0, 0, 0.4) !important;
+        color: #FFFFFF !important;
+        opacity: 0.95 !important;
+    }
+    
+    /* ============================================
+       INDICADORES - Visíveis
+       ============================================ */
+    
+    /* Slide indicators centralizados */
+    .hero-indicators {
+        display: flex !important;
+        position: absolute !important;
+        bottom: 2rem !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        z-index: 3 !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+        width: auto !important;
+        margin: 0 auto !important;
+    }
+    
+    .hero-indicator {
+        background: rgba(255, 255, 255, 0.5) !important;
+        border: 2px solid rgba(255, 255, 255, 0.7) !important;
+        margin: 0 !important;
+    }
+    
+    .hero-indicator.active {
+        background: #FFFFFF !important;
+    }
+    
+    /* ============================================
+       ALTURA - Ajustar para mobile
+       ============================================ */
+    
+    /* Hero não muito alto em mobile */
+    .hero {
+        min-height: 500px !important;
+        max-height: calc(100vh - 70px) !important;
+    }
+    
+    /* Container centralizado verticalmente */
+    .hero-container {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 500px !important;
+        padding: 3rem 0 !important;
+    }
+    
+    /* ============================================
+       DARK MODE - Mobile
+       ============================================ */
+    
+    [data-theme="dark"] .hero-slide::after {
+        background: rgba(0, 0, 0, 0.5) !important;
+    }
+    
+    [data-theme="dark"] .hero-title {
+        color: #FFFFFF !important;
+    }
+    
+    [data-theme="dark"] .hero-subtitle {
+        color: #F1F5F9 !important;
+    }
+}
+
+/* ============================================
+   EXTRA SMALL - Phones muito pequenos
+   ============================================ */
+
+@media (max-width: 480px) {
+    
+    /* Hero menor em phones pequenos */
+    .hero {
+        min-height: 450px !important;
+    }
+    
+    .hero-container {
+        min-height: 450px !important;
+        padding: 2rem 0 !important;
+    }
+    
+    /* Texto menor */
+    .hero-title {
+        font-size: clamp(1.75rem, 7vw, 2rem) !important;
+        margin-bottom: 0.75rem !important;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.9375rem !important;
+        line-height: 1.5 !important;
+        margin-bottom: 1.25rem !important;
+    }
+    
+    /* Botões menores */
+    .hero-buttons {
+        gap: 0.75rem !important;
+    }
+    
+    .hero-buttons .btn {
+        padding: 0.75rem 1.5rem !important;
+        font-size: 0.9375rem !important;
+    }
+    
+    /* Indicadores menores */
+    .hero-indicators {
+        bottom: 1.5rem !important;
+    }
+    
+    .hero-indicator {
+        width: 8px !important;
+        height: 8px !important;
+    }
+    
+    .hero-indicator.active {
+        width: 24px !important;
+    }
+}
+
+/* ============================================
+   LANDSCAPE - Mobile horizontal
+   ============================================ */
+
+@media (max-width: 768px) and (orientation: landscape) {
+    
+    /* Hero menor em landscape */
+    .hero {
+        min-height: 100vh !important;
+        max-height: 100vh !important;
+    }
+    
+    .hero-container {
+        min-height: 100vh !important;
+        padding: 2rem 1rem !important;
+    }
+    
+    /* Texto mais compacto */
+    .hero-title {
+        font-size: 1.75rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.875rem !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    /* Botões em linha */
+    .hero-buttons {
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        gap: 0.5rem !important;
+    }
+    
+    .hero-buttons .btn {
+        width: auto !important;
+        max-width: none !important;
+        padding: 0.625rem 1.25rem !important;
+        font-size: 0.875rem !important;
+    }
+}
+
+/* ============================================
+   GARANTIR - Força máxima
+   ============================================ */
+
+@media (max-width: 768px) {
+    
+    /* Garantir que nada sobrescreva */
+    .hero-image {
+        display: none !important;
+    }
+    
+    .hero-container .container {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Apenas 1 coluna em mobile */
+    .hero-container .container > .hero-image {
+        display: none !important;
+    }
+}
+
+/* ============================================
+   NOTAS
+   ============================================ */
+
+/*
+Este arquivo otimiza o hero para mobile:
+
+DESKTOP (> 768px):
+✓ Layout de 2 colunas
+✓ Imagem lateral visível
+✓ Background + Imagem
+
+MOBILE (≤ 768px):
+✓ Layout de 1 coluna
+✓ Imagem lateral OCULTA
+✓ APENAS background visível
+✓ Conteúdo centralizado
+✓ Texto com sombra forte
+✓ Overlay mais escuro
+✓ Botões em coluna
+✓ Responsivo total
+
+Benefícios:
+- Background em destaque
+- Texto legível
+- UX otimizada para touch
+- Performance melhor (menos imagens)
+- Foco no conteúdo
+*/

@@ -62,7 +62,7 @@ $baseUrl = $GLOBALS['config']['app_url'] ?? 'https://www.epbonssonhos.co.mz';
     </url>
     
     <?php
-    // Cursos
+    // Níveis de Ensino
     $levels = ['Pre', 'EP1', 'EP2', 'ESG1', 'ESG2'];
     foreach ($levels as $level):
     ?>

@@ -1,0 +1,605 @@
+/* ============================================
+   NO GRADIENTS - Remover todos os gradientes
+   Visual profissional com cores sólidas
+   ============================================ */
+
+/* ============================================
+   BOTÕES - Cores Sólidas
+   ============================================ */
+
+/* Botão Primary */
+.btn-primary,
+.cta-btn.cta-primary,
+.hero-buttons .btn-primary,
+button.btn-primary {
+    background: #5B68F4 !important;
+    background-image: none !important;
+}
+
+.btn-primary:hover,
+.cta-btn.cta-primary:hover,
+.hero-buttons .btn-primary:hover {
+    background: #4855D8 !important;
+    background-image: none !important;
+}
+
+/* Botão Secondary */
+.btn-secondary {
+    background: #FF6B35 !important;
+    background-image: none !important;
+}
+
+.btn-secondary:hover {
+    background: #E55A2B !important;
+    background-image: none !important;
+}
+
+/* Botão Success */
+.btn-success {
+    background: #10B981 !important;
+    background-image: none !important;
+}
+
+.btn-success:hover {
+    background: #059669 !important;
+    background-image: none !important;
+}
+
+/* Botão Danger */
+.btn-danger {
+    background: #EF4444 !important;
+    background-image: none !important;
+}
+
+.btn-danger:hover {
+    background: #DC2626 !important;
+    background-image: none !important;
+}
+
+/* Botão Warning */
+.btn-warning {
+    background: #F59E0B !important;
+    background-image: none !important;
+}
+
+.btn-warning:hover {
+    background: #D97706 !important;
+    background-image: none !important;
+}
+
+/* Botão Info */
+.btn-info {
+    background: #3B82F6 !important;
+    background-image: none !important;
+}
+
+.btn-info:hover {
+    background: #2563EB !important;
+    background-image: none !important;
+}
+
+/* Back to Top */
+.back-to-top {
+    background: #5B68F4 !important;
+    background-image: none !important;
+}
+
+.back-to-top:hover {
+    background: #4855D8 !important;
+    background-image: none !important;
+}
+
+/* CTAs Flutuantes */
+.fixed-ctas .cta-btn {
+    background-image: none !important;
+}
+
+.fixed-ctas .cta-primary {
+    background: #5B68F4 !important;
+}
+
+.fixed-ctas .cta-whatsapp {
+    background: #25D366 !important;
+}
+
+/* ============================================
+   HERO SECTION - Sem Gradientes
+   ============================================ */
+
+/* Hero background */
+.hero {
+    background: #F8FAFC !important;
+    background-image: none !important;
+}
+
+.hero-background {
+    background: #F8FAFC !important;
+    background-image: none !important;
+}
+
+/* Hero slide overlay */
+.hero-slide::after {
+    background: rgba(255, 255, 255, 0.3) !important;
+    background-image: none !important;
+}
+
+/* Hero decorações */
+.hero::before {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+.hero::after {
+    background: rgba(91, 104, 244, 0.05) !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   HIGHLIGHTS - Sem Gradientes
+   ============================================ */
+
+/* Texto com highlight */
+.text-gradient,
+.hero-title .highlight,
+.gradient-text {
+    background: #FFD700 !important;
+    background-image: none !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* ============================================
+   CARDS - Fundos Sólidos
+   ============================================ */
+
+/* Cards hover */
+.card:hover,
+.course-card:hover {
+    background: #FFFFFF !important;
+    background-image: none !important;
+}
+
+/* Card headers */
+.card-header {
+    background: #F9FAFB !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   BACKGROUNDS - Sem Gradientes
+   ============================================ */
+
+/* Seções com gradientes */
+.section.with-waves,
+.section.with-stripes {
+    background: #FFFFFF !important;
+    background-image: none !important;
+}
+
+/* Decorações */
+.section-blob {
+    background: rgba(91, 104, 244, 0.05) !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   BADGES E TAGS - Cores Sólidas
+   ============================================ */
+
+.badge,
+.tag,
+.label {
+    background: #5B68F4 !important;
+    background-image: none !important;
+}
+
+.badge-success {
+    background: #10B981 !important;
+    background-image: none !important;
+}
+
+.badge-warning {
+    background: #F59E0B !important;
+    background-image: none !important;
+}
+
+.badge-danger {
+    background: #EF4444 !important;
+    background-image: none !important;
+}
+
+.badge-info {
+    background: #3B82F6 !important;
+    background-image: none !important;
+}
+
+/* GIF Badge */
+.gif-badge {
+    background: #FF6B35 !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   ADMIN - Sem Gradientes
+   ============================================ */
+
+/* Sidebar */
+.admin-sidebar {
+    background: #1E293B !important;
+    background-image: none !important;
+}
+
+/* Dashboard cards */
+.stat-card,
+.metric-card {
+    background: #FFFFFF !important;
+    background-image: none !important;
+}
+
+/* Admin buttons */
+.btn-admin-primary {
+    background: #5B68F4 !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   HEADER - Sem Gradientes
+   ============================================ */
+
+.site-header {
+    background: #FFFFFF !important;
+    background-image: none !important;
+}
+
+/* Header scrolled */
+.site-header.scrolled {
+    background: #FFFFFF !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   FOOTER - Sem Gradientes
+   ============================================ */
+
+.site-footer {
+    background: #1F2937 !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   ALERTAS - Cores Sólidas
+   ============================================ */
+
+.alert-success {
+    background: #ECFDF5 !important;
+    background-image: none !important;
+}
+
+.alert-error {
+    background: #FEF2F2 !important;
+    background-image: none !important;
+}
+
+.alert-warning {
+    background: #FEF3C7 !important;
+    background-image: none !important;
+}
+
+.alert-info {
+    background: #EFF6FF !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   PROGRESS BARS - Cores Sólidas
+   ============================================ */
+
+.progress-bar {
+    background: #5B68F4 !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   DARK MODE - Sem Gradientes
+   ============================================ */
+
+[data-theme="dark"] .hero {
+    background: #0F172A !important;
+    background-image: none !important;
+}
+
+[data-theme="dark"] .hero-slide::after {
+    background: rgba(30, 41, 59, 0.5) !important;
+    background-image: none !important;
+}
+
+[data-theme="dark"] .site-header {
+    background: #1E293B !important;
+    background-image: none !important;
+}
+
+[data-theme="dark"] .card {
+    background: #1E293B !important;
+    background-image: none !important;
+}
+
+[data-theme="dark"] .btn-primary {
+    background: #5B68F4 !important;
+    background-image: none !important;
+}
+
+[data-theme="dark"] .back-to-top {
+    background: #5B68F4 !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   LINKS - Sem Gradientes
+   ============================================ */
+
+a {
+    background-image: none !important;
+}
+
+/* ============================================
+   SELEÇÃO DE TEXTO - Cor Sólida
+   ============================================ */
+
+::selection {
+    background: #5B68F4 !important;
+    background-image: none !important;
+}
+
+::-moz-selection {
+    background: #5B68F4 !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   SCROLLBAR - Cores Sólidas
+   ============================================ */
+
+::-webkit-scrollbar-thumb {
+    background: #94A3B8 !important;
+    background-image: none !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #64748B !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   TOOLTIPS - Sem Gradientes
+   ============================================ */
+
+.tooltip,
+.tooltip-content {
+    background: rgba(0, 0, 0, 0.85) !important;
+    background-image: none !important;
+}
+
+[data-theme="dark"] .tooltip {
+    background: rgba(51, 65, 85, 0.95) !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   MODAIS - Sem Gradientes
+   ============================================ */
+
+.modal-header {
+    background: #F9FAFB !important;
+    background-image: none !important;
+}
+
+[data-theme="dark"] .modal-header {
+    background: #1E293B !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   DROPDOWNS - Sem Gradientes
+   ============================================ */
+
+.dropdown-menu {
+    background: #FFFFFF !important;
+    background-image: none !important;
+}
+
+[data-theme="dark"] .dropdown-menu {
+    background: #1E293B !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   TABS - Sem Gradientes
+   ============================================ */
+
+.tab.active {
+    background: #FFFFFF !important;
+    background-image: none !important;
+}
+
+[data-theme="dark"] .tab.active {
+    background: #1E293B !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   PAGINATION - Sem Gradientes
+   ============================================ */
+
+.pagination-item.active {
+    background: #5B68F4 !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   INPUTS - Sem Gradientes
+   ============================================ */
+
+input:focus,
+textarea:focus,
+select:focus {
+    background: #FFFFFF !important;
+    background-image: none !important;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+    background: #1E293B !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   LOADER/SPINNER - Sem Gradientes
+   ============================================ */
+
+.loader,
+.spinner {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   OVERLAYS - Sem Gradientes
+   ============================================ */
+
+.overlay {
+    background: rgba(0, 0, 0, 0.5) !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   SOCIAL ICONS - Cores Sólidas
+   ============================================ */
+
+.social-links a:hover {
+    background: #5B68F4 !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   CALENDAR - Sem Gradientes
+   ============================================ */
+
+.calendar-day.today {
+    background: #5B68F4 !important;
+    background-image: none !important;
+}
+
+.calendar-event {
+    background: #EFF6FF !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   QUADRO DE HONRA - Sem Gradientes
+   ============================================ */
+
+.honor-card {
+    background: #FFFFFF !important;
+    background-image: none !important;
+}
+
+.achievement-badge {
+    background: #FFD700 !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   GALLERY - Sem Gradientes
+   ============================================ */
+
+.gallery-item:hover {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   CÓDIGO - Sem Gradientes
+   ============================================ */
+
+code,
+pre {
+    background: #F3F4F6 !important;
+    background-image: none !important;
+}
+
+[data-theme="dark"] code,
+[data-theme="dark"] pre {
+    background: #1E293B !important;
+    background-image: none !important;
+}
+
+/* ============================================
+   VARIÁVEIS CSS - Substituir gradientes por cores sólidas
+   ============================================ */
+
+:root {
+    --gradient-primary: #5B68F4 !important;
+    --gradient-secondary: #FF6B35 !important;
+    --gradient-hero: #F8FAFC !important;
+}
+
+[data-theme="dark"] {
+    --gradient-primary: #5B68F4 !important;
+    --gradient-secondary: #FF6B35 !important;
+    --gradient-hero: #0F172A !important;
+}
+
+/* ============================================
+   GARANTIR REMOÇÃO TOTAL
+   ============================================ */
+
+/* Remover qualquer background-image */
+* {
+    background-image: none !important;
+}
+
+/* Permitir apenas imagens de conteúdo */
+img,
+.hero-slide,
+.hero-background,
+.course-image,
+picture,
+figure img {
+    background-image: unset !important;
+}
+
+/* Background de imagens reais (não gradientes) */
+[style*="background-image: url"],
+.hero-slide[style*="background-image"],
+.card-image[style*="background-image"] {
+    background-image: inherit !important;
+}
+
+/* ============================================
+   NOTAS
+   ============================================ */
+
+/*
+Este arquivo remove TODOS os gradientes do site,
+substituindo-os por cores sólidas.
+
+Benefícios:
+✓ Visual mais limpo e profissional
+✓ Melhor performance (sem cálculos de gradiente)
+✓ Consistência total de cores
+✓ Foco no conteúdo
+
+Cores principais:
+- Primary:   #5B68F4 (azul)
+- Secondary: #FF6B35 (laranja)
+- Success:   #10B981 (verde)
+- Danger:    #EF4444 (vermelho)
+- Warning:   #F59E0B (amarelo)
+- Info:      #3B82F6 (azul claro)
+
+Aplicação:
+- Incluir APÓS sharp-professional.css
+- Usa !important para garantir precedência
+*/

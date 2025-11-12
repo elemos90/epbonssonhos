@@ -150,11 +150,9 @@
         content: '' !important;
         position: absolute !important;
         inset: 0 !important;
-        background: linear-gradient(
-            135deg,
-            rgba(91, 104, 244, 0.75) 0%,
-            rgba(244, 91, 180, 0.65) 100%
-        ) !important;
+        background: rgba(0, 0, 0, 0.15) !important;
+        /* Overlay MUITO leve para ver imagem de fundo */
+        /* Removido gradiente colorido para mostrar imagem de fundo */
         z-index: 2 !important;
     }
     
@@ -393,13 +391,11 @@
         justify-content: center !important;
     }
     
-    /* Overlay mais forte em telas pequenas */
+    /* Overlay MUITO leve - ver imagem de fundo */
     .hero-background::after {
-        background: linear-gradient(
-            135deg,
-            rgba(91, 104, 244, 0.8) 0%,
-            rgba(244, 91, 180, 0.7) 100%
-        ) !important;
+        background: rgba(0, 0, 0, 0.15) !important;
+        /* Overlay bem leve para ver imagem de fundo claramente */
+        /* Removido gradiente para permitir ver imagem de fundo */
     }
     
     .hero-container {

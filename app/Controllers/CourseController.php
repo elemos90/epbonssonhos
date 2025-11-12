@@ -9,17 +9,13 @@ use App\Models\Teacher;
 class CourseController extends Controller
 {
     /**
-     * Oferta educativa
+     * Redirect to homepage section (Níveis de Ensino)
      */
     public function index()
     {
-        $courseModel = new Course();
-        $courses = $courseModel->getActive();
-        
-        return $this->view('courses.index', [
-            'pageTitle' => 'Oferta Educativa',
-            'courses' => $courses
-        ]);
+        // Redirect to homepage section to avoid duplicate content
+        header('Location: ' . url('/#niveis-ensino'));
+        exit;
     }
     
     /**

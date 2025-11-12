@@ -146,7 +146,7 @@
             </h1>
             <p class="hero-subtitle">Educação de qualidade alinhada ao programa curricular moçambicano, do Pré-Escolar ao Ensino Secundário.</p>
             <div class="hero-buttons">
-                <a href="<?= $url('/cursos') ?>" class="btn btn-primary btn-large">Ver Programas</a>
+                <a href="#niveis-ensino" class="btn btn-primary btn-large">Ver Níveis de Ensino</a>
                 <a href="<?= $url('/admissoes') ?>" class="btn btn-outline btn-large">Inscrever-se</a>
             </div>
         </div>
@@ -154,11 +154,11 @@
     <?php endif; ?>
 </section>
 
-<!-- Oferta Educativa -->
-<section class="section courses-preview with-waves">
+<!-- Níveis de Ensino -->
+<section id="niveis-ensino" class="section courses-preview with-waves">
     <div class="section-blob"></div>
     <div class="container">
-        <h2 class="section-title center">Oferta Educativa</h2>
+        <h2 class="section-title center">Níveis de Ensino</h2>
         <div class="cards-grid">
             <?php if (!empty($courses)): ?>
                 <?php foreach ($courses as $course): ?>
@@ -167,13 +167,15 @@
                         <span><?= strtoupper(substr($course['level'], 0, 3)) ?></span>
                     </div>
                     <h3><?= $e($course['title']) ?></h3>
-                    <p><?= $e(substr($course['description'], 0, 120)) ?>...</p>
-                    <a href="<?= $url('/cursos/' . $course['level']) ?>" class="link-arrow">Saiba mais</a>
+                    <p><?= $e($course['description'] ?? 'Educação de qualidade alinhada ao currículo moçambicano.') ?></p>
+                    <a href="<?= $url('/cursos/' . $course['level']) ?>" class="link-arrow">
+                        Saiba mais <span aria-hidden="true">→</span>
+                    </a>
                 </div>
                 <?php endforeach; ?>
             <?php else: ?>
                 <div class="empty-state">
-                    <p>Nenhum curso disponível no momento.</p>
+                    <p>Nenhum nível de ensino disponível no momento.</p>
                 </div>
             <?php endif; ?>
         </div>
@@ -205,10 +207,10 @@
 <?php endif; ?>
 
 <!-- Próximos Eventos -->
-<?php if (!empty($upcomingEvents)): ?>
 <section class="section events-preview bg-light">
     <div class="container">
         <h2 class="section-title">Próximos Eventos</h2>
+        <?php if (!empty($upcomingEvents)): ?>
         <div class="events-list">
             <?php foreach (array_slice($upcomingEvents, 0, 4) as $event): ?>
             <div class="event-item">
@@ -223,12 +225,16 @@
             </div>
             <?php endforeach; ?>
         </div>
+        <?php else: ?>
+        <div class="empty-state">
+            <p>Nenhum evento agendado no momento. Fique atento às próximas atualizações!</p>
+        </div>
+        <?php endif; ?>
         <div class="text-center mt-4">
             <a href="<?= $url('/calendario') ?>" class="btn btn-primary">Ver Calendário Completo</a>
         </div>
     </div>
 </section>
-<?php endif; ?>
 
 <!-- CTA Section -->
 <section class="cta-section">

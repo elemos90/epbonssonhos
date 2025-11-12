@@ -1,0 +1,535 @@
+/* ============================================
+   LUCIDE ICONS - Estilos Consistentes
+   Substitui emojis por ícones SVG acessíveis
+   ============================================ */
+
+/* ============================================
+   BASE ICON STYLES
+   ============================================ */
+
+.icon {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Garantir que ícones com data-lucide sejam visíveis */
+[data-lucide] {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+[data-lucide] svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Ícones SVG inline (renderizados pelo PHP) */
+.icon svg,
+span.icon svg,
+span.icon-title svg,
+span.icon-inline svg,
+span.icon-button svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ============================================
+   ICON VARIANTS
+   ============================================ */
+
+/* Inline Icons - Para uso em texto */
+.icon-inline {
+    width: 1.25em;
+    height: 1.25em;
+    margin: 0 0.25em;
+    vertical-align: -0.15em;
+}
+
+/* Button Icons - Para botões */
+.icon-button {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-right: 0.5rem;
+}
+
+.btn .icon-button {
+    flex-shrink: 0;
+}
+
+/* Title Icons - Para títulos */
+.icon-title {
+    width: 1.5em;
+    height: 1.5em;
+    margin-right: 0.5em;
+    vertical-align: -0.2em;
+}
+
+h1 .icon-title {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+h2 .icon-title {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+h3 .icon-title {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* ============================================
+   ICON BADGES
+   ============================================ */
+
+.icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    background: var(--gray-100);
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.icon-badge .icon {
+    width: 32px;
+    height: 32px;
+}
+
+/* Badge Variants */
+.icon-badge-primary {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    color: #1e40af;
+}
+
+.icon-badge-success {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    color: #065f46;
+}
+
+.icon-badge-warning {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #92400e;
+}
+
+.icon-badge-danger {
+    background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+    color: #be123c;
+}
+
+.icon-badge-info {
+    background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+    color: #3730a3;
+}
+
+/* Badge Hover */
+.icon-badge:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   CARD ICONS
+   ============================================ */
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--primary-color);
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.card-icon .icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* ============================================
+   NOTIFICATION ICONS
+   ============================================ */
+
+.notification-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.notification-icon .icon {
+    width: 20px;
+    height: 20px;
+}
+
+.notification-icon.notice {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.notification-icon.event {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.notification-icon.alert {
+    background: #fce7f3;
+    color: #be123c;
+}
+
+/* ============================================
+   VALUE ICONS (Home About)
+   ============================================ */
+
+.value-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
+    transition: all 0.3s ease;
+}
+
+.value-icon .icon {
+    width: 40px;
+    height: 40px;
+}
+
+.value-card:hover .value-icon {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.4);
+}
+
+/* ============================================
+   DISTINCTION ICONS (Honor Roll)
+   ============================================ */
+
+.distinction-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+}
+
+.distinction-icon .icon {
+    width: 32px;
+    height: 32px;
+}
+
+.distinction-info-item .distinction-icon {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    color: #1e40af;
+}
+
+/* ============================================
+   PAGE TITLE ICONS
+   ============================================ */
+
+.page-title .icon {
+    width: 2rem;
+    height: 2rem;
+    margin-right: 0.75rem;
+    vertical-align: -0.3em;
+}
+
+/* ============================================
+   FILTER TAG ICONS
+   ============================================ */
+
+.filter-tag .icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 0.375rem;
+}
+
+/* ============================================
+   LIST ITEM ICONS
+   ============================================ */
+
+.list-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-right: 0.75rem;
+    color: var(--primary-color);
+}
+
+/* ============================================
+   STATUS ICONS
+   ============================================ */
+
+.status-icon {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.status-icon.success {
+    color: #10b981;
+}
+
+.status-icon.error {
+    color: #ef4444;
+}
+
+.status-icon.warning {
+    color: #f59e0b;
+}
+
+.status-icon.info {
+    color: #3b82f6;
+}
+
+/* ============================================
+   MENU ICONS
+   ============================================ */
+
+.nav-link .icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 0.5rem;
+}
+
+.dropdown-item .icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 0.625rem;
+}
+
+/* ============================================
+   FORM ICONS
+   ============================================ */
+
+.input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: var(--gray-400);
+    pointer-events: none;
+}
+
+.has-icon-left {
+    padding-left: 3rem;
+}
+
+/* ============================================
+   FOOTER ICONS
+   ============================================ */
+
+.footer-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 0.75rem;
+    color: var(--gray-400);
+    vertical-align: middle;
+}
+
+/* ============================================
+   SOCIAL ICONS
+   ============================================ */
+
+.social-icon {
+    width: 20px;
+    height: 20px;
+    color: currentColor;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover .social-icon {
+    transform: scale(1.2);
+}
+
+/* ============================================
+   FEATURE ICONS
+   ============================================ */
+
+.feature-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: var(--gray-100);
+    margin-bottom: 1rem;
+}
+
+.feature-icon .icon {
+    width: 28px;
+    height: 28px;
+    color: var(--primary-color);
+}
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+
+[data-theme="dark"] .icon-badge {
+    background: var(--gray-800);
+}
+
+[data-theme="dark"] .icon-badge-primary {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+    color: #93c5fd;
+}
+
+[data-theme="dark"] .icon-badge-success {
+    background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+    color: #6ee7b7;
+}
+
+[data-theme="dark"] .icon-badge-warning {
+    background: linear-gradient(135deg, #92400e 0%, #b45309 100%);
+    color: #fcd34d;
+}
+
+[data-theme="dark"] .icon-badge-danger {
+    background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+    color: #fda4af;
+}
+
+[data-theme="dark"] .card-icon {
+    background: var(--primary-dark);
+}
+
+[data-theme="dark"] .feature-icon {
+    background: var(--gray-800);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .icon-badge {
+        width: 56px;
+        height: 56px;
+    }
+    
+    .icon-badge .icon {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .value-icon {
+        width: 64px;
+        height: 64px;
+    }
+    
+    .value-icon .icon {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .page-title .icon {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.icon-pulse {
+    animation: iconPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.icon-spin {
+    animation: iconSpin 1s linear infinite;
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.icon[aria-hidden="true"] {
+    pointer-events: none;
+}
+
+/* Nota: Ícones decorativos devem ter aria-hidden="true" */
+/* Ícones funcionais devem ter aria-label apropriado */
+
+/* ============================================
+   PERFORMANCE
+   ============================================ */
+
+.icon {
+    will-change: transform;
+}
+
+.icon svg {
+    pointer-events: none;
+    /* Prevenir eventos desnecessários */
+}
+
+/* ============================================
+   PRINT
+   ============================================ */
+
+@media print {
+    .icon {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}

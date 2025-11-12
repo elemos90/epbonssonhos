@@ -1,0 +1,355 @@
+/* ============================================
+   HERO IMAGE ALIGNMENT - Alinhamento Perfeito
+   Imagem lateral alinha com texto e botões
+   ============================================ */
+
+/* ============================================
+   AJUSTE DO GRID - Alinhamento ao topo
+   ============================================ */
+
+/* Container do hero - alinhar ao topo */
+.hero-container .container {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 3rem !important;
+    align-items: start !important; /* Mudança chave: center → start */
+    width: 100% !important;
+    align-content: start !important; /* Garantir alinhamento do conteúdo */
+}
+
+/* Garantir que TODOS os hero-containers tenham o mesmo comportamento */
+.hero .hero-container .container,
+section.hero .hero-container .container {
+    display: grid !important;
+    align-items: start !important;
+}
+
+/* ============================================
+   HERO CONTENT - Mantém estrutura
+   ============================================ */
+
+.hero-content {
+    max-width: 600px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    padding-top: 0 !important;
+}
+
+/* ============================================
+   HERO IMAGE - Alinhamento com conteúdo
+   ============================================ */
+
+.hero-image {
+    position: relative !important;
+    display: flex !important;
+    align-items: flex-start !important; /* Alinhar ao topo */
+    justify-content: center !important;
+    padding-top: 0 !important;
+    height: 100% !important;
+    align-self: stretch !important; /* Esticar para preencher altura disponível */
+    margin-top: -0.5rem !important; /* Ajuste fino para compensar line-height */
+}
+
+/* Garantir que funciona em TODOS os slides */
+.hero-container .hero-image,
+.hero-container.active .hero-image {
+    align-items: flex-start !important;
+    align-self: stretch !important;
+    margin-top: -0.5rem !important;
+}
+
+.hero-image img {
+    width: 100% !important;
+    max-width: 500px !important;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: top !important; /* Começar do topo */
+    vertical-align: top !important; /* Garantir alinhamento */
+}
+
+/* Garantir que a imagem sempre comece do topo */
+.hero-container .hero-image img,
+.hero-container.active .hero-image img {
+    object-position: top center !important;
+    align-self: flex-start !important;
+}
+
+/* ============================================
+   AJUSTE FINO - Remover qualquer centralização
+   ============================================ */
+
+/* Sobrescrever qualquer CSS que tente centralizar */
+.hero-container {
+    align-items: center !important; /* Sobrescrever */
+    align-items: start !important; /* Força alinhamento ao topo */
+}
+
+/* Garantir que nenhum flexbox centralize a imagem */
+.hero-container .container > * {
+    align-self: start !important;
+}
+
+/* ============================================
+   ALTURA ESPECÍFICA - Matching com conteúdo
+   ============================================ */
+
+/* Garantir que a imagem não ultrapasse a altura do conteúdo */
+.hero-image img {
+    max-height: calc(100vh - 250px) !important; /* Ajustar baseado na viewport */
+}
+
+/* ============================================
+   VARIANTE - Quando há muito texto
+   ============================================ */
+
+/* Se o conteúdo for maior que a imagem, a imagem se ajusta */
+.hero-container .container {
+    min-height: auto !important;
+}
+
+/* ============================================
+   FORÇA MÁXIMA - Alinhamento em todos os slides
+   ============================================ */
+
+/* Regra ultra específica para sobrescrever tudo */
+section.hero .hero-container .container,
+.hero .hero-container .container,
+.hero-container .container {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    align-items: flex-start !important;
+    align-items: start !important;
+    gap: 3rem !important;
+}
+
+/* Forçar imagem ao topo em TODOS os casos */
+section.hero .hero-container .hero-image,
+.hero .hero-container .hero-image,
+.hero-container .hero-image,
+.hero-image {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    align-self: stretch !important;
+    margin-top: -0.5rem !important;
+    padding-top: 0 !important;
+}
+
+/* Forçar imagem img ao topo */
+section.hero .hero-container .hero-image img,
+.hero .hero-container .hero-image img,
+.hero-container .hero-image img,
+.hero-image img {
+    object-position: top center !important;
+    align-self: flex-start !important;
+    margin-top: 0 !important;
+    vertical-align: top !important;
+}
+
+/* ============================================
+   RESPONSIVE - Tablet
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .hero-container .container {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+    
+    .hero-content {
+        max-width: 100% !important;
+        text-align: center !important;
+        align-items: center !important;
+    }
+    
+    .hero-image {
+        order: -1 !important; /* Imagem primeiro em mobile */
+        margin-top: 0 !important;
+        max-height: 400px !important;
+    }
+    
+    .hero-image img {
+        max-width: 400px !important;
+        max-height: 400px !important;
+    }
+    
+    .hero-buttons {
+        justify-content: center !important;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - Mobile
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Esconder imagem lateral em mobile */
+    .hero-image {
+        display: none !important;
+    }
+    
+    .hero-container .container {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .hero-content {
+        max-width: 100% !important;
+    }
+}
+
+/* ============================================
+   AJUSTE VERTICAL PRECISO
+   ============================================ */
+
+/* Container principal do hero */
+.hero-container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 4rem 0 !important;
+}
+
+/* Garantir espaçamento interno consistente */
+.hero-content {
+    padding-right: 2rem !important;
+}
+
+/* ============================================
+   PROPORÇÃO DE ASPECTO - Manter qualidade
+   ============================================ */
+
+.hero-image {
+    aspect-ratio: auto !important; /* Permitir altura natural */
+}
+
+.hero-image img {
+    aspect-ratio: auto !important;
+    display: block !important;
+}
+
+/* ============================================
+   DARK MODE - Manter alinhamento
+   ============================================ */
+
+[data-theme="dark"] .hero-container .container {
+    align-items: start !important;
+}
+
+[data-theme="dark"] .hero-image {
+    margin-top: -0.5rem !important;
+}
+
+/* ============================================
+   FIX - Animação float não atrapalha alinhamento
+   ============================================ */
+
+/* Desabilitar float se atrapalhar alinhamento */
+.hero-image img {
+    animation: none !important; /* Remover float animation */
+}
+
+/* Alternativa: float sutil que não desalinha */
+@keyframes subtleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.hero-image img {
+    animation: subtleFloat 6s ease-in-out infinite !important;
+}
+
+/* ============================================
+   AJUSTE PARA DIFERENTES ALTURAS DE TEXTO
+   ============================================ */
+
+/* Se título for muito longo (mais de 2 linhas) */
+.hero-title {
+    margin-bottom: 1.5rem !important;
+}
+
+.hero-subtitle {
+    margin-bottom: 2rem !important;
+}
+
+.hero-buttons {
+    margin-top: 0 !important;
+}
+
+/* ============================================
+   PROPORÇÃO VISUAL - Golden Ratio
+   ============================================ */
+
+/* Ideal: imagem deve cobrir do topo do título até base dos botões */
+.hero-image img {
+    /* A altura é automática baseada na largura */
+    /* Mas nunca maior que o conteúdo */
+    max-height: 600px !important;
+}
+
+/* ============================================
+   FALLBACK - Imagem muito alta
+   ============================================ */
+
+/* Se a imagem for muito alta, não deixar crescer além do conteúdo */
+@supports (height: stretch) {
+    .hero-image {
+        height: stretch !important;
+    }
+}
+
+/* ============================================
+   PRINT - Manter alinhamento em impressão
+   ============================================ */
+
+@media print {
+    .hero-container .container {
+        align-items: start !important;
+    }
+    
+    .hero-image {
+        page-break-inside: avoid !important;
+    }
+}
+
+/* ============================================
+   NOTAS TÉCNICAS
+   ============================================ */
+
+/*
+Este arquivo ajusta o alinhamento da imagem lateral do hero
+para que ela fique perfeitamente alinhada com o conteúdo:
+
+ANTES:
+┌─────────────────────────────┐
+│                             │
+│  Título        ┌─────────┐  │
+│  Subtitle      │         │  │ ← Centralizado
+│  [Botões]      │ Imagem  │  │    verticalmente
+│                │         │  │
+│                └─────────┘  │
+└─────────────────────────────┘
+
+DEPOIS:
+┌─────────────────────────────┐
+│  Título        ┌─────────┐  │
+│  Subtitle      │         │  │ ← Alinhado do
+│  [Botões]      │ Imagem  │  │    topo ao fundo
+│                └─────────┘  │
+└─────────────────────────────┘
+
+Mudanças principais:
+✓ align-items: center → start
+✓ margin-top: -0.5rem (ajuste fino)
+✓ Imagem começa no mesmo nível do título
+✓ Imagem termina no mesmo nível dos botões
+✓ Proporção mantida
+✓ Responsivo
+
+Compatibilidade:
+✓ Desktop (> 1024px)
+✓ Tablet (769px - 1024px)
+✓ Mobile (≤ 768px) - imagem oculta
+✓ Dark mode
+✓ Print
+*/

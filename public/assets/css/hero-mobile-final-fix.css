@@ -1,0 +1,291 @@
+/* ============================================
+   HERO MOBILE - FIX FINAL
+   Força imagens de fundo e centralização vertical
+   ============================================ */
+
+@media screen and (max-width: 768px) {
+    
+    /* ============================================
+       SECTION HERO - Centralização Vertical
+       ============================================ */
+    
+    .hero,
+    section.hero {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 550px !important;
+        height: auto !important;
+        position: relative !important;
+    }
+    
+    /* ============================================
+       BACKGROUND & SLIDES - FORÇAR IMAGENS
+       ============================================ */
+    
+    /* Background container */
+    .hero-background,
+    .hero .hero-background,
+    div.hero-background {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 1 !important;
+    }
+    
+    /* Hero slides - FORÇAR background-image inline - SEMPRE VISÍVEL */
+    .hero-slide,
+    .hero-background .hero-slide,
+    div.hero-slide,
+    .hero-slide[style*="background-image"],
+    .hero-slide[style] {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 0 !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+        transition: opacity 0.5s ease !important;
+        pointer-events: none !important;
+    }
+    
+    /* Slide ativo - FORÇAR visibilidade */
+    .hero-slide.active,
+    .hero-background .hero-slide.active,
+    div.hero-slide.active {
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        z-index: 1 !important;
+    }
+    
+    /* FORÇAR primeiro slide sempre visível se não houver ativo */
+    .hero-slide:first-child {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    
+    /* Se houver slide ativo, ocultar primeiro slide */
+    .hero-slide.active ~ .hero-slide:first-child {
+        opacity: 0 !important;
+    }
+    
+    /* CRÍTICO: background-image inline tem prioridade natural */
+    /* Não é necessário sobrescrever - o style inline já tem especificidade */
+    
+    /* Overlay suave para legibilidade */
+    .hero-slide::after {
+        content: '' !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        background: rgba(0, 0, 0, 0.20) !important;
+        z-index: 1 !important;
+        pointer-events: none !important;
+    }
+    
+    /* ============================================
+       CONTAINER - Centralização Vertical
+       ============================================ */
+    
+    .hero-container,
+    .hero-container.active {
+        position: relative !important;
+        z-index: 2 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 550px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    
+    .hero-container .container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 2rem 1rem !important;
+        margin: auto !important;
+        gap: 1.5rem !important;
+        
+        /* Remover grid */
+        grid-template-columns: none !important;
+        grid-template-rows: none !important;
+    }
+    
+    /* ============================================
+       CONTENT - Centralizado
+       ============================================ */
+    
+    .hero-content {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 1rem !important;
+    }
+    
+    /* ============================================
+       TEXTO - Centralizado com Sombras
+       ============================================ */
+    
+    /* Título */
+    .hero-title,
+    h1.hero-title {
+        text-align: center !important;
+        width: 100% !important;
+        margin: 0 0 1rem 0 !important;
+        padding: 0 0.5rem !important;
+        font-size: clamp(1.75rem, 7vw, 2.5rem) !important;
+        line-height: 1.2 !important;
+        color: #FFFFFF !important;
+        text-shadow: 
+            0 2px 8px rgba(0, 0, 0, 0.9),
+            0 4px 16px rgba(0, 0, 0, 0.7),
+            0 1px 3px rgba(0, 0, 0, 1) !important;
+    }
+    
+    /* Subtítulo */
+    .hero-subtitle,
+    p.hero-subtitle {
+        text-align: center !important;
+        width: 100% !important;
+        max-width: 90% !important;
+        margin: 0 auto 1.5rem auto !important;
+        padding: 0 0.5rem !important;
+        font-size: clamp(0.9375rem, 4vw, 1.125rem) !important;
+        line-height: 1.6 !important;
+        color: #FFFFFF !important;
+        text-shadow: 
+            0 2px 6px rgba(0, 0, 0, 0.9),
+            0 3px 12px rgba(0, 0, 0, 0.7),
+            0 1px 3px rgba(0, 0, 0, 1) !important;
+    }
+    
+    /* ============================================
+       BOTÕES - Centralizados
+       ============================================ */
+    
+    .hero-buttons {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        max-width: 300px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        gap: 1rem !important;
+    }
+    
+    .hero-buttons .btn,
+    .hero-buttons a.btn {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        margin: 0 !important;
+        padding: 0.875rem 2rem !important;
+        box-shadow: 
+            0 4px 12px rgba(0, 0, 0, 0.5),
+            0 2px 6px rgba(0, 0, 0, 0.4) !important;
+    }
+    
+    /* ============================================
+       IMAGEM LATERAL - Ocultar
+       ============================================ */
+    
+    .hero-image,
+    .hero-container .hero-image,
+    div.hero-image {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        position: absolute !important;
+        left: -9999px !important;
+    }
+    
+    /* ============================================
+       INDICADORES - Posicionamento
+       ============================================ */
+    
+    .hero-indicators {
+        position: absolute !important;
+        bottom: 1.5rem !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        z-index: 10 !important;
+    }
+}
+
+/* ============================================
+   PHONES PEQUENOS
+   ============================================ */
+
+@media screen and (max-width: 480px) {
+    
+    .hero,
+    section.hero {
+        min-height: 600px !important;
+    }
+    
+    .hero-container,
+    .hero-container.active {
+        min-height: 600px !important;
+    }
+    
+    .hero-container .container {
+        padding: 2rem 1rem !important;
+    }
+    
+    .hero-title {
+        font-size: 1.75rem !important;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.9375rem !important;
+        max-width: 95% !important;
+    }
+    
+    .hero-buttons {
+        max-width: 280px !important;
+        margin-bottom: 2rem !important;
+    }
+    
+    .hero-buttons .btn {
+        padding: 0.75rem 1.5rem !important;
+        font-size: 0.9375rem !important;
+    }
+    
+    .hero-indicators {
+        bottom: 1rem !important;
+    }
+}

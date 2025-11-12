@@ -1,0 +1,188 @@
+/* CSS específico para Hero Slider Admin */
+
+.slide-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--gray-200, #E2E8F0);
+    transition: background 0.2s ease;
+    background: #fff;
+}
+
+.slide-item:hover {
+    background: var(--gray-50, #F8FAFC);
+}
+
+.slide-item:last-child {
+    border-bottom: none;
+}
+
+.slide-drag-handle {
+    cursor: grab;
+    color: var(--gray-400, #94A3B8);
+    padding: 0.5rem;
+    flex-shrink: 0;
+}
+
+.slide-drag-handle:hover {
+    color: var(--primary, #5B68F4);
+}
+
+.slide-drag-handle:active {
+    cursor: grabbing;
+}
+
+.slide-image {
+    width: 140px;
+    height: 90px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.slide-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.slide-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.slide-info h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    color: var(--gray-900, #0F172A);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.slide-info p {
+    font-size: 0.875rem;
+    color: var(--gray-600, #475569);
+    margin: 0 0 0.75rem 0;
+    line-height: 1.5;
+}
+
+.slide-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.slide-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-icon.btn-primary {
+    background: #EFF6FF;
+    color: #3B82F6;
+}
+
+.btn-icon.btn-primary:hover {
+    background: #DBEAFE;
+    transform: translateY(-2px);
+}
+
+.btn-icon.btn-danger {
+    background: #FEF2F2;
+    color: #EF4444;
+}
+
+.btn-icon.btn-danger:hover {
+    background: #FEE2E2;
+    transform: translateY(-2px);
+}
+
+.sortable-ghost {
+    opacity: 0.4;
+    background: var(--gray-100, #F1F5F9);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-success {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+.badge-secondary {
+    background: #E5E7EB;
+    color: #374151;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.empty-state h2 {
+    color: var(--gray-700, #334155);
+    margin-bottom: 1rem;
+}
+
+.empty-state p {
+    color: var(--gray-600, #475569);
+    margin-bottom: 2rem;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .slide-item {
+        flex-wrap: wrap;
+        padding: 1rem;
+    }
+    
+    .slide-drag-handle {
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .slide-image {
+        width: 100px;
+        height: 65px;
+    }
+    
+    .slide-actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 0.5rem;
+    }
+}

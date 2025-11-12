@@ -1,0 +1,283 @@
+/* ============================================
+   HERO MOBILE - CENTRALIZAÇÃO FORÇADA
+   Garante centralização perfeita em telas menores
+   ============================================ */
+
+/* ============================================
+   MOBILE - Centralização Total
+   ============================================ */
+
+@media (max-width: 768px) {
+    
+    /* Container principal - flexbox centralizado */
+    .hero-container,
+    .hero-container.active,
+    .hero .hero-container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        padding: 2rem 1rem !important;
+    }
+    
+    /* Container interno - flexbox centralizado */
+    .hero-container .container,
+    .hero-container.active .container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 1.5rem 1rem !important;
+        margin: 0 auto !important;
+        grid-template-columns: 1fr !important; /* Override grid se existir */
+    }
+    
+    /* ============================================
+       CONTEÚDO - Centralizado
+       ============================================ */
+    
+    /* Hero content - PERFEITAMENTE centralizado */
+    .hero-content,
+    .hero-container .hero-content,
+    .hero-container.active .hero-content,
+    .hero .container .hero-content {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+    }
+    
+    /* ============================================
+       TÍTULO - Centralizado
+       ============================================ */
+    
+    /* Título hero */
+    .hero-title,
+    .hero-content .hero-title,
+    .hero-container .hero-title,
+    h1.hero-title {
+        text-align: center !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-bottom: 1rem !important;
+        padding: 0 1rem !important;
+        font-size: clamp(1.75rem, 7vw, 2.5rem) !important;
+        line-height: 1.2 !important;
+    }
+    
+    /* Elementos highlight no título */
+    .hero-title .highlight,
+    .hero-title span.highlight {
+        display: inline !important;
+        text-align: center !important;
+    }
+    
+    /* ============================================
+       SUBTÍTULO - Centralizado
+       ============================================ */
+    
+    /* Subtítulo hero */
+    .hero-subtitle,
+    .hero-content .hero-subtitle,
+    .hero-container .hero-subtitle,
+    p.hero-subtitle {
+        text-align: center !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: 90% !important;
+        margin: 0 auto 1.5rem auto !important;
+        padding: 0 1rem !important;
+        font-size: clamp(0.9375rem, 4vw, 1.125rem) !important;
+        line-height: 1.6 !important;
+    }
+    
+    /* ============================================
+       BOTÕES - Centralizados em Coluna
+       ============================================ */
+    
+    /* Container dos botões */
+    .hero-buttons,
+    .hero-content .hero-buttons,
+    .hero-container .hero-buttons,
+    div.hero-buttons {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 1rem !important;
+        width: 100% !important;
+        max-width: 320px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+    }
+    
+    /* Botões individuais */
+    .hero-buttons .btn,
+    .hero-buttons a.btn,
+    .hero-buttons button {
+        width: 100% !important;
+        max-width: 100% !important;
+        text-align: center !important;
+        justify-content: center !important;
+        display: flex !important;
+        align-items: center !important;
+        margin: 0 auto !important;
+        padding: 0.875rem 2rem !important;
+        font-size: 1rem !important;
+    }
+    
+    /* ============================================
+       IMAGEM LATERAL - Ocultar
+       ============================================ */
+    
+    /* Garantir que imagem lateral não apareça em mobile */
+    .hero-image,
+    .hero-container .hero-image,
+    .hero .hero-image,
+    div.hero-image {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        position: absolute !important;
+        left: -9999px !important;
+    }
+    
+    /* ============================================
+       ESPAÇAMENTO - Mobile
+       ============================================ */
+    
+    /* Padding adequado para mobile */
+    .hero-container {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+    
+    /* Espaçamento entre elementos */
+    .hero-content > * + * {
+        margin-top: 0 !important;
+    }
+}
+
+/* ============================================
+   EXTRA SMALL - Phones muito pequenos
+   ============================================ */
+
+@media (max-width: 480px) {
+    
+    /* Títulos menores */
+    .hero-title {
+        font-size: 1.875rem !important;
+        padding: 0 0.75rem !important;
+    }
+    
+    /* Subtítulo menor */
+    .hero-subtitle {
+        font-size: 0.9375rem !important;
+        padding: 0 0.75rem !important;
+        max-width: 95% !important;
+    }
+    
+    /* Botões mais compactos */
+    .hero-buttons {
+        max-width: 280px !important;
+    }
+    
+    .hero-buttons .btn {
+        padding: 0.75rem 1.5rem !important;
+        font-size: 0.9375rem !important;
+    }
+}
+
+/* ============================================
+   LANDSCAPE - Mobile horizontal
+   ============================================ */
+
+@media (max-width: 768px) and (orientation: landscape) {
+    
+    /* Altura reduzida em landscape */
+    .hero-container {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+    
+    /* Texto mais compacto */
+    .hero-title {
+        font-size: 1.75rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.875rem !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    /* Botões em linha se couber */
+    .hero-buttons {
+        flex-direction: row !important;
+        max-width: 100% !important;
+        gap: 0.75rem !important;
+        flex-wrap: wrap !important;
+    }
+    
+    .hero-buttons .btn {
+        width: auto !important;
+        min-width: 140px !important;
+        flex: 0 1 auto !important;
+    }
+}
+
+/* ============================================
+   TABLET - Manter centralizado
+   ============================================ */
+
+@media (min-width: 481px) and (max-width: 768px) {
+    
+    /* Tablet também centralizado mas com mais espaço */
+    .hero-buttons {
+        max-width: 380px !important;
+    }
+    
+    .hero-title {
+        font-size: 2.25rem !important;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.0625rem !important;
+        max-width: 85% !important;
+    }
+}
+
+/* ============================================
+   NOTAS
+   ============================================ */
+
+/*
+Este arquivo FORÇA a centralização perfeita do hero em mobile:
+
+✓ Todos os elementos centralizados
+✓ Flexbox em vez de grid
+✓ Imagem lateral oculta
+✓ Botões em coluna
+✓ Texto perfeitamente alinhado
+✓ Responsivo em todos os tamanhos
+✓ Suporte a landscape
+✓ !important para override
+
+Breakpoints:
+- < 480px: Phones pequenos
+- 481px - 768px: Phones grandes e tablets
+- Landscape: Modo horizontal
+*/
